@@ -1,0 +1,649 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.3.10338/W32 for 8051         01/Nov/2025  11:34:45 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  E:\Coding\7 zigbee STM32\Projects\zstack\Utilities #
+#                          \SerialApp\Source\bsp_i2c.c                        #
+#    Command line       =  -f "E:\Coding\7 zigbee STM32\Projects\zstack\Utili #
+#                          ties\SerialApp\CC2530DB\..\..\..\Tools\CC2530DB\f8 #
+#                          wRouter.cfg" (-DCPU32MHZ -DROOT=__near_func        #
+#                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE -DRTR_NWK         #
+#                          -DBLINK_LEDS) -f "E:\Coding\7 zigbee               #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\Tools\CC2530DB\f8wConfig.cfg"            #
+#                          (-DSECURE=0 -DZG_SECURE_DYNAMIC=0 -DREFLECTOR      #
+#                          -DDEFAULT_CHANLIST=0x00000800                      #
+#                          -DZDAPP_CONFIG_PAN_ID=0x1223                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116 "-DCONST=const __code"    #
+#                          -DGENERIC=__generic -DRFD_RCVC_ALWAYS_ON=FALSE     #
+#                          -DPOLL_RATE=1000 -DQUEUED_POLL_RATE=100            #
+#                          -DRESPONSE_POLL_RATE=100) -DREJOIN_POLL_RATE=440   #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\Source\bsp_i2c.c" -D ZIGBEEPRO -D      #
+#                          HAL_UART=TRUE -D SERIAL_APP_PORT=0 -D              #
+#                          LCD_SUPPORTED -D ZDAPP_CONFIG_PAN_ID=0x4242 -D     #
+#                          DEFAULT_CHANLIST=0x00008000 -D NV_INIT=FALSE -D    #
+#                          NV_RESTORE=FALSE -lC "E:\Coding\7 zigbee           #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \RouterEB-Pro\List\" -lA "E:\Coding\7 zigbee       #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \RouterEB-Pro\List\" --diag_suppress               #
+#                          Pe001,Pa010,Pe069 -o "E:\Coding\7 zigbee           #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \RouterEB-Pro\Obj\" -e --debug --core=plain        #
+#                          --dptr=16,1 --data_model=large                     #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 8 -I "E:\Coding\7 zigbee         #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \" -I "E:\Coding\7 zigbee                          #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\SOURCE\" -I "E:\Coding\7 zigbee                #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\ZMAIN\TI2530DB\" -I "E:\Coding\7 zigbee  #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\MT\" -I "E:\Coding\7    #
+#                          zigbee STM32\Projects\zstack\Utilities\SerialApp\C #
+#                          C2530DB\..\..\..\..\..\COMPONENTS\HAL\INCLUDE\"    #
+#                          -I "E:\Coding\7 zigbee STM32\Projects\zstack\Utili #
+#                          ties\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\ #
+#                          HAL\TARGET\CC2530EB\" -I "E:\Coding\7 zigbee       #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\OSAL\MCU\CCSOC\" -I     #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\OSA #
+#                          L\INCLUDE\" -I "E:\Coding\7 zigbee                 #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\STACK\AF\" -I           #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\STA #
+#                          CK\NWK\" -I "E:\Coding\7 zigbee                    #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\STACK\SEC\" -I          #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\STA #
+#                          CK\SAPI\" -I "E:\Coding\7 zigbee                   #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\STACK\SYS\" -I          #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\STA #
+#                          CK\ZDO\" -I "E:\Coding\7 zigbee                    #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\ZMAC\F8W\" -I           #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\ZMA #
+#                          C\" -I "E:\Coding\7 zigbee                         #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\SERVICES\SADDR\" -I     #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\SER #
+#                          VICES\SDATA\" -I "E:\Coding\7 zigbee               #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\MAC\INCLUDE\" -I        #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\MAC #
+#                          \HIGH_LEVEL\" -I "E:\Coding\7 zigbee               #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\MAC\LOW_LEVEL\srf04\"   #
+#                          -I "E:\Coding\7 zigbee STM32\Projects\zstack\Utili #
+#                          ties\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\ #
+#                          MAC\LOW_LEVEL\srf04\SINGLE_CHIP\" -Ohz             #
+#                          --require_prototypes                               #
+#    List file          =  E:\Coding\7 zigbee STM32\Projects\zstack\Utilities #
+#                          \SerialApp\CC2530DB\RouterEB-Pro\List\bsp_i2c.lst  #
+#    Object file        =  E:\Coding\7 zigbee STM32\Projects\zstack\Utilities #
+#                          \SerialApp\CC2530DB\RouterEB-Pro\Obj\bsp_i2c.r51   #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+E:\Coding\7 zigbee STM32\Projects\zstack\Utilities\SerialApp\Source\bsp_i2c.c
+      1          /**************************************************************************************************
+      2            Filename:       bsp_i2c.c
+      3            Revised:        $Date: 2025-10-30 $
+      4          
+      5            Description:    CC2530 软件模拟 I2C 驱动层 (BSP) 实现文件。
+      6                            (SDA: P0.5, SCL: P0.6)
+      7          **************************************************************************************************/
+      8          
+      9          /*********************************************************************
+     10           * INCLUDES
+     11           */
+     12          #include <ioCC2530.h>
+
+   \                                 In  segment SFR_AN, at 0x80
+   \   union <unnamed> volatile __sfr _A_P0
+   \                     _A_P0:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0x8f
+   \   unsigned char volatile __sfr P0INP
+   \                     P0INP:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xf3
+   \   unsigned char volatile __sfr P0SEL
+   \                     P0SEL:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xf7
+   \   unsigned char volatile __sfr P2INP
+   \                     P2INP:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xfd
+   \   unsigned char volatile __sfr P0DIR
+   \                     P0DIR:
+   \   000000                DS 1
+     13          #include "bsp_i2c.h"
+     14          
+     15          /*********************************************************************
+     16           * MACROS
+     17           */
+     18          
+     19          // --- 软件 I2C 引脚定义 ---
+     20          #define SCL P0_6
+     21          #define SDA P0_5
+     22          
+     23          // --- 软件 I2C 引脚方向宏 ---
+     24          #define SDA_OUT() (P0DIR |= 0x20)  // P0.5 (SDA) 设置为输出
+     25          #define SDA_IN()  (P0DIR &= ~0x20) // P0.5 (SDA) 设置为输入
+     26          #define SCL_OUT() (P0DIR |= 0x40)  // P0.6 (SCL) 设置为输出
+     27          
+     28          /*********************************************************************
+     29           * LOCAL FUNCTIONS
+     30           */
+     31          
+     32          /**
+     33           * @brief   I2C 使用的微秒级短延时 (基于 32MHz 时钟)。
+     34           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     35          static void bsp_I2C_Delay(void)
+   \                     bsp_I2C_Delay:
+     36          {
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+     37              // 几个 NOP 指令在 32MHz 时钟下提供足够的延时 (约 0.15us)
+     38              __asm("NOP");
+   \   000000   00           NOP
+     39              __asm("NOP");
+   \   000001   00           NOP
+     40              __asm("NOP");
+   \   000002   00           NOP
+     41              __asm("NOP");
+   \   000003   00           NOP
+     42              __asm("NOP");
+   \   000004   00           NOP
+     43          }
+   \   000005   02....       LJMP    ?BRET
+     44           
+     45          /*********************************************************************
+     46           * PUBLIC FUNCTIONS
+     47           */
+     48          
+     49          /**
+     50           * @brief   初始化软件 I2C 总线的 GPIO 引脚 (P0.5, P0.6)。
+     51           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     52          void bsp_I2C_Init(void)
+   \                     bsp_I2C_Init:
+     53          {
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+     54              // 1. 将 P0.5 (SDA) 和 P0.6 (SCL) 设置为通用 GPIO
+     55              P0SEL &= ~0x60;
+   \   000000   53F39F       ANL     0xf3,#0x9f
+     56              
+     57              // 2. 启用 P0 端口的上拉电阻 (通过 P2INP.0 = 0)
+     58              //    (注意: 原示例 P2INP &= ~0x02; 是 P1 端口, 这里修正为 P0)
+     59              P2INP &= ~0x01; 
+   \   000003   53F7FE       ANL     0xf7,#0xfe
+     60              
+     61              // 3. 将 P0.5 (SDA) 设置为上拉/下拉模式 (由 P2INP 控制)
+     62              //    (SDA 在 IN 模式时需要上拉)
+     63              P0INP &= ~0x20; 
+   \   000006   538FDF       ANL     0x8f,#0xdf
+     64              
+     65              // 4. SCL 和 SDA 均设置为输出
+     66              SCL_OUT();
+   \   000009   43FD40       ORL     0xfd,#0x40
+     67              SDA_OUT();
+   \   00000C   43FD20       ORL     0xfd,#0x20
+     68              
+     69              // 5. 设置总线空闲状态 (SCL=1, SDA=1)
+     70              SCL = 1;
+   \   00000F   D286         SETB    0x80.6
+     71              SDA = 1;
+   \   000011   D285         SETB    0x80.5
+     72          }
+   \   000013   02....       LJMP    ?BRET
+   \   000016                REQUIRE P0SEL
+   \   000016                REQUIRE P2INP
+   \   000016                REQUIRE P0INP
+   \   000016                REQUIRE P0DIR
+   \   000016                REQUIRE _A_P0
+     73          
+     74          /**
+     75           * @brief   发送 I2C 起始信号。
+     76           * (SCL 高电平期间, SDA 下降沿)
+     77           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     78          void bsp_I2C_Start(void)
+   \                     bsp_I2C_Start:
+     79          {
+   \   000000   C082         PUSH    DPL
+   \   000002   C083         PUSH    DPH
+   \   000004                ; Saved register size: 2
+   \   000004                ; Auto size: 0
+     80              SDA_OUT(); // 确保 SDA 是输出
+   \   000004   43FD20       ORL     0xfd,#0x20
+     81              SDA = 1;
+   \   000007   D285         SETB    0x80.5
+     82              SCL = 1;
+   \   000009   D286         SETB    0x80.6
+     83              bsp_I2C_Delay();
+   \   00000B                ; Setup parameters for call to function bsp_I2C_Delay
+   \   00000B   12....       LCALL   ??bsp_I2C_Delay?relay
+     84              SDA = 0; // SCL高电平期间, SDA下降沿
+   \   00000E   C285         CLR     0x80.5
+     85              bsp_I2C_Delay();
+   \   000010                ; Setup parameters for call to function bsp_I2C_Delay
+   \   000010   12....       LCALL   ??bsp_I2C_Delay?relay
+     86              SCL = 0; // 钳住I2C总线, 准备发送数据
+   \   000013   C286         CLR     0x80.6
+     87          }
+   \   000015                REQUIRE ?Subroutine0
+   \   000015                REQUIRE P0DIR
+   \   000015                REQUIRE _A_P0
+   \   000015                ; // Fall through to label ?Subroutine0
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+   \                     ?Subroutine0:
+   \   000000   D083         POP     DPH
+   \   000002   D082         POP     DPL
+   \   000004   02....       LJMP    ?BRET
+     88          
+     89          /**
+     90           * @brief   发送 I2C 停止信号。
+     91           * (SCL 高电平期间, SDA 上升沿)
+     92           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     93          void bsp_I2C_Stop(void)
+   \                     bsp_I2C_Stop:
+     94          {
+   \   000000   C082         PUSH    DPL
+   \   000002   C083         PUSH    DPH
+   \   000004                ; Saved register size: 2
+   \   000004                ; Auto size: 0
+     95              SDA_OUT(); // 确保 SDA 是输出
+   \   000004   43FD20       ORL     0xfd,#0x20
+     96              SCL = 0;
+   \   000007   C286         CLR     0x80.6
+     97              SDA = 0;
+   \   000009   C285         CLR     0x80.5
+     98              bsp_I2C_Delay();
+   \   00000B                ; Setup parameters for call to function bsp_I2C_Delay
+   \   00000B   12....       LCALL   ?Subroutine2 & 0xFFFF
+     99              SCL = 1;
+    100              bsp_I2C_Delay();
+    101              SDA = 1; // SCL高电平期间, SDA上升沿
+   \                     ??CrossCallReturnLabel_0:
+   \   00000E   D285         SETB    0x80.5
+    102              bsp_I2C_Delay();
+   \   000010                ; Setup parameters for call to function bsp_I2C_Delay
+   \   000010   12....       LCALL   ??bsp_I2C_Delay?relay
+    103          }
+   \   000013   80..         SJMP    ?Subroutine0
+   \   000015                REQUIRE P0DIR
+   \   000015                REQUIRE _A_P0
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+   \                     ?Subroutine2:
+   \   000000   12....       LCALL   ??bsp_I2C_Delay?relay
+   \   000003   D286         SETB    0x80.6
+   \   000005                ; Setup parameters for call to function bsp_I2C_Delay
+   \   000005                ; Setup parameters for call to function bsp_I2C_Delay
+   \   000005                ; Setup parameters for call to function bsp_I2C_Delay
+   \   000005                ; Setup parameters for call to function bsp_I2C_Delay
+   \   000005                ; Setup parameters for call to function bsp_I2C_Delay
+   \   000005   12....       LCALL   ??bsp_I2C_Delay?relay
+   \   000008   22           RET
+    104          
+    105          /**
+    106           * @brief   等待 I2C 应答信号。
+    107           * @return  0=收到应答 (ACK), 1=未收到应答 (NACK)
+    108           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+    109          uint8 bsp_I2C_GetAck(void)
+   \                     bsp_I2C_GetAck:
+    110          {
+   \   000000   C082         PUSH    DPL
+   \   000002   C083         PUSH    DPH
+   \   000004                ; Saved register size: 2
+   \   000004                ; Auto size: 0
+    111              uint8 ack;
+    112              SCL = 0;
+   \   000004   C286         CLR     0x80.6
+    113              SDA_IN(); // SDA设置为输入, 准备接收ACK
+   \   000006   53FDDF       ANL     0xfd,#0xdf
+    114              bsp_I2C_Delay();
+   \   000009                ; Setup parameters for call to function bsp_I2C_Delay
+   \   000009   12....       LCALL   ?Subroutine2 & 0xFFFF
+    115              SCL = 1;
+    116              bsp_I2C_Delay();
+    117              
+    118              ack = SDA; // 读取ACK信号
+   \                     ??CrossCallReturnLabel_1:
+   \   00000C   E580         MOV     A,0x80
+    119              
+    120              SCL = 0;
+   \   00000E   C286         CLR     0x80.6
+    121              return ack;
+   \   000010   A2E5         MOV     C,0xE0 /* A   */.5
+   \   000012   E4           CLR     A
+   \   000013   33           RLC     A
+   \   000014   F9           MOV     R1,A
+   \   000015   80..         SJMP    ?Subroutine0
+   \   000017                REQUIRE _A_P0
+   \   000017                REQUIRE P0DIR
+    122          }
+    123          
+    124          /**
+    125           * @brief   发送 I2C 应答信号。
+    126           * @param   ack - 0=发送ACK, 1=发送NACK
+    127           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+    128          void bsp_I2C_SendAck(uint8 ack)
+   \                     bsp_I2C_SendAck:
+    129          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+   \   000005   E9           MOV     A,R1
+    130              SCL = 0;
+   \   000006   C286         CLR     0x80.6
+    131              SDA_OUT(); // SDA设置为输出
+   \   000008   43FD20       ORL     0xfd,#0x20
+    132              if(ack)
+   \   00000B   6004         JZ      ??bsp_I2C_SendAck_0
+    133                  SDA = 1; // NACK
+   \   00000D   D285         SETB    0x80.5
+   \   00000F   8002         SJMP    ??bsp_I2C_SendAck_1
+    134              else
+    135                  SDA = 0; // ACK
+   \                     ??bsp_I2C_SendAck_0:
+   \   000011   C285         CLR     0x80.5
+    136              bsp_I2C_Delay();
+   \                     ??bsp_I2C_SendAck_1:
+   \   000013                ; Setup parameters for call to function bsp_I2C_Delay
+   \   000013   12....       LCALL   ?Subroutine2 & 0xFFFF
+    137              SCL = 1;
+    138              bsp_I2C_Delay();
+    139              SCL = 0;
+   \                     ??CrossCallReturnLabel_2:
+   \   000016                REQUIRE ?Subroutine1
+   \   000016                REQUIRE _A_P0
+   \   000016                REQUIRE P0DIR
+   \   000016                ; // Fall through to label ?Subroutine1
+    140          }
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+   \                     ?Subroutine1:
+   \   000000   C286         CLR     0x80.6
+   \   000002                REQUIRE ??Subroutine3_0
+   \   000002                ; // Fall through to label ??Subroutine3_0
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+   \                     ??Subroutine3_0:
+   \   000000   7F01         MOV     R7,#0x1
+   \   000002   02....       LJMP    ?BANKED_LEAVE_XDATA
+    141          
+    142          /**
+    143           * @brief   通过 I2C 发送一个字节。
+    144           * (MSB first)
+    145           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+    146          void bsp_I2C_SendByte(uint8 dat)
+   \                     bsp_I2C_SendByte:
+    147          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+   \   000005   E9           MOV     A,R1
+   \   000006   FF           MOV     R7,A
+    148              uint8 i;
+    149              SDA_OUT();
+   \   000007   43FD20       ORL     0xfd,#0x20
+    150              for(i=0; i<8; i++)
+   \   00000A   7E08         MOV     R6,#0x8
+    151              {
+    152                  SCL = 0;
+   \                     ??bsp_I2C_SendByte_0:
+   \   00000C   C286         CLR     0x80.6
+    153                  bsp_I2C_Delay();
+   \   00000E                ; Setup parameters for call to function bsp_I2C_Delay
+   \   00000E   12....       LCALL   ??bsp_I2C_Delay?relay
+    154                  if(dat & 0x80) // 发送最高位
+   \   000011   EF           MOV     A,R7
+   \   000012   A2E7         MOV     C,0xE0 /* A   */.7
+   \   000014   5004         JNC     ??bsp_I2C_SendByte_1
+    155                      SDA = 1;
+   \   000016   D285         SETB    0x80.5
+   \   000018   8002         SJMP    ??bsp_I2C_SendByte_2
+    156                  else
+    157                      SDA = 0;
+   \                     ??bsp_I2C_SendByte_1:
+   \   00001A   C285         CLR     0x80.5
+    158                  dat <<= 1;
+   \                     ??bsp_I2C_SendByte_2:
+   \   00001C   C3           CLR     C
+   \   00001D   33           RLC     A
+   \   00001E   FF           MOV     R7,A
+    159                  bsp_I2C_Delay();
+   \   00001F                ; Setup parameters for call to function bsp_I2C_Delay
+   \   00001F   12....       LCALL   ?Subroutine2 & 0xFFFF
+    160                  SCL = 1; // 拉高SCL, 触发从机读取
+    161                  bsp_I2C_Delay();
+    162              }
+   \                     ??CrossCallReturnLabel_3:
+   \   000022   1E           DEC     R6
+   \   000023   EE           MOV     A,R6
+   \   000024   70E6         JNZ     ??bsp_I2C_SendByte_0
+    163              SCL = 0;
+   \   000026   80..         SJMP    ?Subroutine1
+   \   000028                REQUIRE P0DIR
+   \   000028                REQUIRE _A_P0
+    164          }
+    165          
+    166          /**
+    167           * @brief   从 I2C 读取一个字节。
+    168           * (MSB first)
+    169           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+    170          uint8 bsp_I2C_ReadByte(void)
+   \                     bsp_I2C_ReadByte:
+    171          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+    172              uint8 i, dat = 0;
+   \   000005   7E00         MOV     R6,#0x0
+    173              SDA_IN(); // SDA设置为输入
+   \   000007   53FDDF       ANL     0xfd,#0xdf
+    174              for(i=0; i<8; i++)
+   \   00000A   7F08         MOV     R7,#0x8
+    175              {
+    176                  SCL = 0;
+   \                     ??bsp_I2C_ReadByte_0:
+   \   00000C   C286         CLR     0x80.6
+    177                  bsp_I2C_Delay();
+   \   00000E                ; Setup parameters for call to function bsp_I2C_Delay
+   \   00000E   12....       LCALL   ?Subroutine2 & 0xFFFF
+    178                  SCL = 1; // 拉高SCL, 触发从机发送
+    179                  bsp_I2C_Delay();
+    180                  dat <<= 1;
+   \                     ??CrossCallReturnLabel_4:
+   \   000011   EE           MOV     A,R6
+   \   000012   C3           CLR     C
+   \   000013   33           RLC     A
+   \   000014   FE           MOV     R6,A
+    181                  if(SDA)
+   \   000015   A285         MOV     C,0x80.5
+   \   000017   5003         JNC     ??bsp_I2C_ReadByte_1
+    182                      dat |= 0x01;
+   \   000019   D2E0         SETB    0xE0 /* A   */.0
+   \   00001B   FE           MOV     R6,A
+    183              }
+   \                     ??bsp_I2C_ReadByte_1:
+   \   00001C   1F           DEC     R7
+   \   00001D   EF           MOV     A,R7
+   \   00001E   70EC         JNZ     ??bsp_I2C_ReadByte_0
+    184              SCL = 0;
+   \   000020   C286         CLR     0x80.6
+    185              return dat;
+   \   000022   EE           MOV     A,R6
+   \   000023   F9           MOV     R1,A
+   \   000024   80..         SJMP    ??Subroutine3_0
+   \   000026                REQUIRE P0DIR
+   \   000026                REQUIRE _A_P0
+    186          }
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??bsp_I2C_Delay?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    bsp_I2C_Delay
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??bsp_I2C_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    bsp_I2C_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??bsp_I2C_Start?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    bsp_I2C_Start
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??bsp_I2C_Stop?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    bsp_I2C_Stop
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??bsp_I2C_GetAck?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    bsp_I2C_GetAck
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??bsp_I2C_SendAck?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    bsp_I2C_SendAck
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??bsp_I2C_SendByte?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    bsp_I2C_SendByte
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??bsp_I2C_ReadByte?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    bsp_I2C_ReadByte
+
+   Maximum stack usage in bytes:
+
+     Function           ISTACK PSTACK XSTACK
+     --------           ------ ------ ------
+     bsp_I2C_Delay          0      0      9
+     bsp_I2C_GetAck         2      0      0
+       -> bsp_I2C_Delay     4      0      0
+       -> bsp_I2C_Delay     4      0      0
+     bsp_I2C_Init           0      0      0
+     bsp_I2C_ReadByte       0      0      9
+       -> bsp_I2C_Delay     0      0     18
+       -> bsp_I2C_Delay     0      0     18
+     bsp_I2C_SendAck        0      0      9
+       -> bsp_I2C_Delay     0      0     18
+       -> bsp_I2C_Delay     0      0     18
+     bsp_I2C_SendByte       0      0      9
+       -> bsp_I2C_Delay     0      0     18
+       -> bsp_I2C_Delay     0      0     18
+       -> bsp_I2C_Delay     0      0     18
+     bsp_I2C_Start          2      0      0
+       -> bsp_I2C_Delay     4      0      0
+       -> bsp_I2C_Delay     4      0      0
+     bsp_I2C_Stop           2      0      0
+       -> bsp_I2C_Delay     4      0      0
+       -> bsp_I2C_Delay     4      0      0
+       -> bsp_I2C_Delay     4      0      0
+
+
+   Segment part sizes:
+
+     Function/Label           Bytes
+     --------------           -----
+     _A_P0                       1
+     P0INP                       1
+     P0SEL                       1
+     P2INP                       1
+     P0DIR                       1
+     bsp_I2C_Delay               8
+     bsp_I2C_Init               22
+     bsp_I2C_Start              21
+     ?Subroutine0                7
+     bsp_I2C_Stop               21
+     ?Subroutine2                9
+     bsp_I2C_GetAck             23
+     bsp_I2C_SendAck            22
+     ?Subroutine1                2
+     ??Subroutine3_0             5
+     bsp_I2C_SendByte           40
+     bsp_I2C_ReadByte           38
+     ??bsp_I2C_Delay?relay       6
+     ??bsp_I2C_Init?relay        6
+     ??bsp_I2C_Start?relay       6
+     ??bsp_I2C_Stop?relay        6
+     ??bsp_I2C_GetAck?relay      6
+     ??bsp_I2C_SendAck?relay     6
+     ??bsp_I2C_SendByte?relay    6
+     ??bsp_I2C_ReadByte?relay    6
+
+ 
+ 218 bytes in segment BANKED_CODE
+  48 bytes in segment BANK_RELAYS
+   5 bytes in segment SFR_AN
+ 
+ 266 bytes of CODE memory
+   0 bytes of DATA memory (+ 5 bytes shared)
+
+Errors: none
+Warnings: none

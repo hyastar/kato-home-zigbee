@@ -1,0 +1,691 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.3.10338/W32 for 8051         01/Nov/2025  11:34:46 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  E:\Coding\7 zigbee STM32\Projects\zstack\Utilities #
+#                          \SerialApp\Source\i2c_sht30.c                      #
+#    Command line       =  -f "E:\Coding\7 zigbee STM32\Projects\zstack\Utili #
+#                          ties\SerialApp\CC2530DB\..\..\..\Tools\CC2530DB\f8 #
+#                          wRouter.cfg" (-DCPU32MHZ -DROOT=__near_func        #
+#                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE -DRTR_NWK         #
+#                          -DBLINK_LEDS) -f "E:\Coding\7 zigbee               #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\Tools\CC2530DB\f8wConfig.cfg"            #
+#                          (-DSECURE=0 -DZG_SECURE_DYNAMIC=0 -DREFLECTOR      #
+#                          -DDEFAULT_CHANLIST=0x00000800                      #
+#                          -DZDAPP_CONFIG_PAN_ID=0x1223                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116 "-DCONST=const __code"    #
+#                          -DGENERIC=__generic -DRFD_RCVC_ALWAYS_ON=FALSE     #
+#                          -DPOLL_RATE=1000 -DQUEUED_POLL_RATE=100            #
+#                          -DRESPONSE_POLL_RATE=100) -DREJOIN_POLL_RATE=440   #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\Source\i2c_sht30.c" -D ZIGBEEPRO -D    #
+#                          HAL_UART=TRUE -D SERIAL_APP_PORT=0 -D              #
+#                          LCD_SUPPORTED -D ZDAPP_CONFIG_PAN_ID=0x4242 -D     #
+#                          DEFAULT_CHANLIST=0x00008000 -D NV_INIT=FALSE -D    #
+#                          NV_RESTORE=FALSE -lC "E:\Coding\7 zigbee           #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \RouterEB-Pro\List\" -lA "E:\Coding\7 zigbee       #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \RouterEB-Pro\List\" --diag_suppress               #
+#                          Pe001,Pa010,Pe069 -o "E:\Coding\7 zigbee           #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \RouterEB-Pro\Obj\" -e --debug --core=plain        #
+#                          --dptr=16,1 --data_model=large                     #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 8 -I "E:\Coding\7 zigbee         #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \" -I "E:\Coding\7 zigbee                          #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\SOURCE\" -I "E:\Coding\7 zigbee                #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\ZMAIN\TI2530DB\" -I "E:\Coding\7 zigbee  #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\MT\" -I "E:\Coding\7    #
+#                          zigbee STM32\Projects\zstack\Utilities\SerialApp\C #
+#                          C2530DB\..\..\..\..\..\COMPONENTS\HAL\INCLUDE\"    #
+#                          -I "E:\Coding\7 zigbee STM32\Projects\zstack\Utili #
+#                          ties\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\ #
+#                          HAL\TARGET\CC2530EB\" -I "E:\Coding\7 zigbee       #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\OSAL\MCU\CCSOC\" -I     #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\OSA #
+#                          L\INCLUDE\" -I "E:\Coding\7 zigbee                 #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\STACK\AF\" -I           #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\STA #
+#                          CK\NWK\" -I "E:\Coding\7 zigbee                    #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\STACK\SEC\" -I          #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\STA #
+#                          CK\SAPI\" -I "E:\Coding\7 zigbee                   #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\STACK\SYS\" -I          #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\STA #
+#                          CK\ZDO\" -I "E:\Coding\7 zigbee                    #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\ZMAC\F8W\" -I           #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\ZMA #
+#                          C\" -I "E:\Coding\7 zigbee                         #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\SERVICES\SADDR\" -I     #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\SER #
+#                          VICES\SDATA\" -I "E:\Coding\7 zigbee               #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\MAC\INCLUDE\" -I        #
+#                          "E:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\MAC #
+#                          \HIGH_LEVEL\" -I "E:\Coding\7 zigbee               #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\MAC\LOW_LEVEL\srf04\"   #
+#                          -I "E:\Coding\7 zigbee STM32\Projects\zstack\Utili #
+#                          ties\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\ #
+#                          MAC\LOW_LEVEL\srf04\SINGLE_CHIP\" -Ohz             #
+#                          --require_prototypes                               #
+#    List file          =  E:\Coding\7 zigbee STM32\Projects\zstack\Utilities #
+#                          \SerialApp\CC2530DB\RouterEB-Pro\List\i2c_sht30.ls #
+#                          t                                                  #
+#    Object file        =  E:\Coding\7 zigbee STM32\Projects\zstack\Utilities #
+#                          \SerialApp\CC2530DB\RouterEB-Pro\Obj\i2c_sht30.r51 #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+E:\Coding\7 zigbee STM32\Projects\zstack\Utilities\SerialApp\Source\i2c_sht30.c
+      1          /**************************************************************************************************
+      2            Filename:       i2c_sht30.c
+      3            Revised:        $Date: 2025-10-30 $
+      4          
+      5            Description:    SHT30 温湿度传感器模块驱动 实现文件。
+      6                            (V3.2 版: 支持非阻塞 OSAL 定时器)
+      7                            (V4.2 版: 修复了 I2C 失败导致定时器停止的 Bug)
+      8          **************************************************************************************************/
+      9          
+     10          /*********************************************************************
+     11           * INCLUDES
+     12           */
+     13          #include "i2c_sht30.h"
+     14          #include "bsp_i2c.h"
+     15          #include "OSAL.h"
+     16          #include "OSAL_Memory.h"
+     17          #include "OSAL_Timers.h" // (V3.2) 必须包含 OSAL 定时器
+     18          #include "SerialApp.h"   // (V3.2) 需要 SHT30_DATA_READY_EVT 事件定义
+     19          
+     20          /*********************************************************************
+     21           * CONSTANTS
+     22           */
+     23          
+     24          // SHT30 I2C 地址 (7位)
+     25          #define SHT30_ADDR 0x44
+     26          
+     27          // SHT30 命令: 单次测量, 高精度, 时钟拉伸禁用
+     28          #define SHT30_CMD_MEAS_HIGH 0x2C06
+     29          
+     30          // (V3.2) SHT30 测量所需的时间 (根据您的要求, 设置为 50ms)
+     31          #define SHT30_MEAS_WAIT_MS 50
+     32          
+     33          /*********************************************************************
+     34           * LOCAL VARIABLES
+     35           */
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     36          static uint8 sht30_TaskID; // (V3.2) 保存应用层任务 ID
+   \                     sht30_TaskID:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+     37          
+     38          /*********************************************************************
+     39           * LOCAL FUNCTIONS
+     40           */
+     41          
+     42          /**
+     43           * @brief   向 SHT30 写入一个 16 位命令。
+     44           * @param   cmd - 16 位命令
+     45           * @return  1=成功, 0=失败 (NACK)
+     46           */
+     47          static uint8 SHT30_WriteCmd(uint16 cmd)
+     48          {
+     49              bsp_I2C_Start();
+     50              
+     51              // 1. 发送地址 + 写(0)
+     52              bsp_I2C_SendByte(SHT30_ADDR << 1 | 0);
+     53              if(bsp_I2C_GetAck())
+     54              {
+     55                  bsp_I2C_Stop();
+     56                  return 0; // 无应答
+     57              }
+     58              
+     59              // 2. 发送命令高字节
+     60              bsp_I2C_SendByte(cmd >> 8);
+     61              if(bsp_I2C_GetAck())
+     62              {
+     63                  bsp_I2C_Stop();
+     64                  return 0; // 无应答
+     65              }
+     66              
+     67              // 3. 发送命令低字节
+     68              bsp_I2C_SendByte(cmd & 0xFF);
+     69              if(bsp_I2C_GetAck())
+     70              {
+     71                  bsp_I2C_Stop();
+     72                  return 0; // 无应答
+     73              }
+     74              
+     75              bsp_I2C_Stop();
+     76              return 1;
+     77          }
+     78          
+     79          /*********************************************************************
+     80           * PUBLIC FUNCTIONS
+     81           */
+     82          
+     83          /**
+     84           * @brief   初始化 SHT30 传感器。
+     85           * @param   task_id - OSAL 任务 ID, 用于发送事件。
+     86           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     87          void i2c_sht30_Init(uint8 task_id)
+   \                     i2c_sht30_Init:
+     88          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+   \   000005   E9           MOV     A,R1
+     89              // (V3.2) 保存 Task ID
+     90              sht30_TaskID = task_id;
+   \   000006   90....       MOV     DPTR,#sht30_TaskID
+   \   000009   F0           MOVX    @DPTR,A
+     91              
+     92              // 初始化 I2C 总线引脚 (P0.5, P0.6)
+     93              bsp_I2C_Init();
+   \   00000A                ; Setup parameters for call to function bsp_I2C_Init
+   \   00000A   12....       LCALL   ??bsp_I2C_Init?relay
+     94              
+     95              // (可选) 可以在此发送一个 SHT30 软复位命令
+     96              // SHT30_WriteCmd(0x30A2);
+     97          }
+   \   00000D                REQUIRE ?Subroutine0
+   \   00000D                ; // Fall through to label ?Subroutine0
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+   \                     ?Subroutine0:
+   \   000000   7F01         MOV     R7,#0x1
+   \   000002   02....       LJMP    ?BANKED_LEAVE_XDATA
+     98          
+     99          /**
+    100           * @brief   (V3.2) 启动一次 SHT30 测量 (非阻塞)。
+    101           * @return  1=成功启动, 0=I2C命令发送失败
+    102           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+    103          uint8 i2c_sht30_StartMeasurement(void)
+   \                     i2c_sht30_StartMeasurement:
+    104          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+    105              uint8 i2c_success = 1; // (V4.2) 假设成功
+   \   000005   7E01         MOV     R6,#0x1
+    106              
+    107              // 1. 发送测量命令
+    108              if(!SHT30_WriteCmd(SHT30_CMD_MEAS_HIGH))
+   \   000007                ; Setup parameters for call to function bsp_I2C_Start
+   \   000007   12....       LCALL   ??bsp_I2C_Start?relay
+   \   00000A                ; Setup parameters for call to function bsp_I2C_SendByte
+   \   00000A   7988         MOV     R1,#-0x78
+   \   00000C   12....       LCALL   ?Subroutine2 & 0xFFFF
+   \                     ??CrossCallReturnLabel_4:
+   \   00000F   7013         JNZ     ??i2c_sht30_StartMeasurement_0
+   \   000011                ; Setup parameters for call to function bsp_I2C_SendByte
+   \   000011   792C         MOV     R1,#0x2c
+   \   000013   12....       LCALL   ?Subroutine2 & 0xFFFF
+   \                     ??CrossCallReturnLabel_5:
+   \   000016   700C         JNZ     ??i2c_sht30_StartMeasurement_0
+   \   000018                ; Setup parameters for call to function bsp_I2C_SendByte
+   \   000018   7906         MOV     R1,#0x6
+   \   00001A   12....       LCALL   ?Subroutine2 & 0xFFFF
+   \                     ??CrossCallReturnLabel_6:
+   \   00001D   7005         JNZ     ??i2c_sht30_StartMeasurement_0
+   \   00001F                ; Setup parameters for call to function bsp_I2C_Stop
+   \   00001F   12....       LCALL   ??bsp_I2C_Stop?relay
+   \   000022   8004         SJMP    ??i2c_sht30_StartMeasurement_1
+   \                     ??i2c_sht30_StartMeasurement_0:
+   \   000024                ; Setup parameters for call to function bsp_I2C_Stop
+   \   000024   12....       LCALL   ??bsp_I2C_Stop?relay
+    109              {
+    110                  i2c_success = 0; // (V4.2) 发送命令失败, 标记一下
+   \   000027   1E           DEC     R6
+    111              }
+    112              
+    113              // 2. (V4.2 修正) 无论 I2C 是否成功, 都要启动定时器
+    114              //    否则 SHT30_DATA_READY_EVT 事件将永远不会触发,
+    115              //    导致 SerialApp 中的 5 秒循环停止
+    116              osal_start_timerEx(sht30_TaskID, SHT30_DATA_READY_EVT, SHT30_MEAS_WAIT_MS);
+   \                     ??i2c_sht30_StartMeasurement_1:
+   \   000028                ; Setup parameters for call to function osal_start_timerEx
+   \   000028   7C32         MOV     R4,#0x32
+   \   00002A   7D00         MOV     R5,#0x0
+   \   00002C   7A10         MOV     R2,#0x10
+   \   00002E   7B00         MOV     R3,#0x0
+   \   000030   90....       MOV     DPTR,#sht30_TaskID
+   \   000033   E0           MOVX    A,@DPTR
+   \   000034   F9           MOV     R1,A
+   \   000035   12....       LCALL   ??osal_start_timerEx?relay
+    117              
+    118              return i2c_success;
+   \   000038   EE           MOV     A,R6
+   \   000039   F9           MOV     R1,A
+   \   00003A   80..         SJMP    ?Subroutine0
+    119          }
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+   \                     ?Subroutine2:
+   \   000000   12....       LCALL   ??bsp_I2C_SendByte?relay
+   \   000003                ; Setup parameters for call to function bsp_I2C_GetAck
+   \   000003                ; Setup parameters for call to function bsp_I2C_GetAck
+   \   000003                ; Setup parameters for call to function bsp_I2C_GetAck
+   \   000003                ; Setup parameters for call to function bsp_I2C_GetAck
+   \   000003   12....       LCALL   ??bsp_I2C_GetAck?relay
+   \   000006   E9           MOV     A,R1
+   \   000007   22           RET
+    120          
+    121          /**
+    122           * @brief   (V3.2) 读取 SHT30 传感器的温湿度数据。
+    123           * @return  V3.1 规范的 Payload (8 字节) 或 0 (失败)
+    124           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+    125          uint8 i2c_sht30_ReadData(uint8 *pBuf)
+   \                     i2c_sht30_ReadData:
+    126          {
+   \   000000   74F0         MOV     A,#-0x10
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 16
+   \   000005                ; Auto size: 16
+   \   000005   74F0         MOV     A,#-0x10
+   \   000007   12....       LCALL   ?ALLOC_XSTACK8
+   \   00000A   85..82       MOV     DPL,?XSP + 0
+   \   00000D   85..83       MOV     DPH,?XSP + 1
+   \   000010   EA           MOV     A,R2
+   \   000011   F0           MOVX    @DPTR,A
+   \   000012   A3           INC     DPTR
+   \   000013   EB           MOV     A,R3
+   \   000014   F0           MOVX    @DPTR,A
+    127              uint8 data_buffer[6];
+    128              uint16 raw_temp, raw_rh;
+    129              float temp, rh;
+    130          
+    131              // (V3.2) 此时定时器已到期, 传感器数据已准备好
+    132              
+    133              // 1. 启动 I2C 读
+    134              bsp_I2C_Start();
+   \   000015                ; Setup parameters for call to function bsp_I2C_Start
+   \   000015   12....       LCALL   ??bsp_I2C_Start?relay
+    135              bsp_I2C_SendByte(SHT30_ADDR << 1 | 1); // 7位地址 + 读(1)
+   \   000018                ; Setup parameters for call to function bsp_I2C_SendByte
+   \   000018   7989         MOV     R1,#-0x77
+   \   00001A   12....       LCALL   ?Subroutine2 & 0xFFFF
+    136              if(bsp_I2C_GetAck())
+   \                     ??CrossCallReturnLabel_3:
+   \   00001D   6008         JZ      ??i2c_sht30_ReadData_0
+    137              {
+    138                  bsp_I2C_Stop();
+   \   00001F                ; Setup parameters for call to function bsp_I2C_Stop
+   \   00001F   12....       LCALL   ??bsp_I2C_Stop?relay
+    139                  return 0; // 无应答
+   \   000022   7900         MOV     R1,#0x0
+   \   000024   02....       LJMP    ??i2c_sht30_ReadData_1 & 0xFFFF
+    140              }
+    141              
+    142              // 2. 读取 6 字节数据 (T_MSB, T_LSB, T_CRC, RH_MSB, RH_LSB, RH_CRC)
+    143              data_buffer[0] = bsp_I2C_ReadByte(); // T_MSB
+   \                     ??i2c_sht30_ReadData_0:
+   \   000027                ; Setup parameters for call to function bsp_I2C_ReadByte
+   \   000027   12....       LCALL   ??bsp_I2C_ReadByte?relay
+   \   00002A   7402         MOV     A,#0x2
+   \   00002C   12....       LCALL   ?XSTACK_DISP0_8
+   \   00002F   12....       LCALL   ?Subroutine1 & 0xFFFF
+    144              bsp_I2C_SendAck(0); // 发送ACK
+    145              data_buffer[1] = bsp_I2C_ReadByte(); // T_LSB
+   \                     ??CrossCallReturnLabel_0:
+   \   000032   F5..         MOV     ?V0 + 0,A
+   \   000034   7403         MOV     A,#0x3
+   \   000036   12....       LCALL   ?XSTACK_DISP0_8
+   \   000039   12....       LCALL   ?Subroutine3 & 0xFFFF
+    146              bsp_I2C_SendAck(0); // 发送ACK
+    147              data_buffer[2] = bsp_I2C_ReadByte(); // T_CRC (忽略)
+   \                     ??CrossCallReturnLabel_7:
+   \   00003C   7404         MOV     A,#0x4
+   \   00003E   12....       LCALL   ?XSTACK_DISP0_8
+   \   000041   12....       LCALL   ?Subroutine1 & 0xFFFF
+    148              bsp_I2C_SendAck(0); // 发送ACK
+    149              data_buffer[3] = bsp_I2C_ReadByte(); // RH_MSB
+   \                     ??CrossCallReturnLabel_1:
+   \   000044   FF           MOV     R7,A
+   \   000045   7405         MOV     A,#0x5
+   \   000047   12....       LCALL   ?XSTACK_DISP0_8
+   \   00004A   12....       LCALL   ?Subroutine1 & 0xFFFF
+    150              bsp_I2C_SendAck(0); // 发送ACK
+    151              data_buffer[4] = bsp_I2C_ReadByte(); // RH_LSB
+   \                     ??CrossCallReturnLabel_2:
+   \   00004D   FE           MOV     R6,A
+   \   00004E   7406         MOV     A,#0x6
+   \   000050   12....       LCALL   ?XSTACK_DISP0_8
+   \   000053   12....       LCALL   ?Subroutine3 & 0xFFFF
+    152              bsp_I2C_SendAck(0); // 发送ACK
+    153              data_buffer[5] = bsp_I2C_ReadByte(); // RH_CRC (忽略)
+   \                     ??CrossCallReturnLabel_8:
+   \   000056   7407         MOV     A,#0x7
+   \   000058   12....       LCALL   ?XSTACK_DISP0_8
+   \   00005B   E9           MOV     A,R1
+   \   00005C   F0           MOVX    @DPTR,A
+    154              bsp_I2C_SendAck(1); // 发送NACK (结束读取)
+   \   00005D                ; Setup parameters for call to function bsp_I2C_SendAck
+   \   00005D   7901         MOV     R1,#0x1
+   \   00005F   12....       LCALL   ??bsp_I2C_SendAck?relay
+    155              
+    156              bsp_I2C_Stop();
+   \   000062                ; Setup parameters for call to function bsp_I2C_Stop
+   \   000062   12....       LCALL   ??bsp_I2C_Stop?relay
+    157              
+    158              // 3. (可选) 校验CRC... 为简单起见, 此处省略
+    159              
+    160              // 4. 转换数据
+    161              raw_temp = (data_buffer[0] << 8) | data_buffer[1];
+    162              raw_rh   = (data_buffer[3] << 8) | data_buffer[4];
+    163              
+    164              // 5. 计算实际温湿度 (根据SHT30手册公式)
+    165              temp = -45.0f + 175.0f * (raw_temp / 65535.0f);
+   \   000065   7402         MOV     A,#0x2
+   \   000067   12....       LCALL   ?XSTACK_DISP0_8
+   \   00006A   E0           MOVX    A,@DPTR
+   \   00006B   F5..         MOV     ?V0 + 1,A
+   \   00006D   E4           CLR     A
+   \   00006E   F5..         MOV     ?V0 + 2,A
+   \   000070   F5..         MOV     ?V0 + 3,A
+   \   000072   78..         MOV     R0,#?V0 + 0
+   \   000074   12....       LCALL   ?UL_TO_FLT
+   \   000077   90....       MOV     DPTR,#__Constant_477fff00
+   \   00007A   78..         MOV     R0,#?V0 + 4
+   \   00007C   12....       LCALL   ?L_MOV_X
+   \   00007F   78..         MOV     R0,#?V0 + 0
+   \   000081   79..         MOV     R1,#?V0 + 4
+   \   000083   12....       LCALL   ?FLT_DIV
+   \   000086   90....       MOV     DPTR,#__Constant_432f0000
+   \   000089   78..         MOV     R0,#?V0 + 4
+   \   00008B   12....       LCALL   ?L_MOV_X
+   \   00008E   78..         MOV     R0,#?V0 + 0
+   \   000090   79..         MOV     R1,#?V0 + 4
+   \   000092   12....       LCALL   ?FLT_MUL
+   \   000095   90....       MOV     DPTR,#__Constant_c2340000
+   \   000098   78..         MOV     R0,#?V0 + 4
+   \   00009A   12....       LCALL   ?L_MOV_X
+   \   00009D   78..         MOV     R0,#?V0 + 0
+   \   00009F   79..         MOV     R1,#?V0 + 4
+   \   0000A1   12....       LCALL   ?FLT_ADD
+   \   0000A4   740C         MOV     A,#0xc
+   \   0000A6   12....       LCALL   ?XSTACK_DISP0_8
+   \   0000A9   E5..         MOV     A,?V0 + 0
+   \   0000AB   F0           MOVX    @DPTR,A
+   \   0000AC   A3           INC     DPTR
+   \   0000AD   E5..         MOV     A,?V0 + 1
+   \   0000AF   F0           MOVX    @DPTR,A
+   \   0000B0   A3           INC     DPTR
+   \   0000B1   E5..         MOV     A,?V0 + 2
+   \   0000B3   F0           MOVX    @DPTR,A
+   \   0000B4   A3           INC     DPTR
+   \   0000B5   E5..         MOV     A,?V0 + 3
+   \   0000B7   F0           MOVX    @DPTR,A
+    166              rh   = 100.0f * (raw_rh / 65535.0f);
+   \   0000B8   EF           MOV     A,R7
+   \   0000B9   8E..         MOV     ?V0 + 0,R6
+   \   0000BB   F5..         MOV     ?V0 + 1,A
+   \   0000BD   E4           CLR     A
+   \   0000BE   F5..         MOV     ?V0 + 2,A
+   \   0000C0   F5..         MOV     ?V0 + 3,A
+   \   0000C2   78..         MOV     R0,#?V0 + 0
+   \   0000C4   12....       LCALL   ?UL_TO_FLT
+   \   0000C7   90....       MOV     DPTR,#__Constant_477fff00
+   \   0000CA   78..         MOV     R0,#?V0 + 4
+   \   0000CC   12....       LCALL   ?L_MOV_X
+   \   0000CF   78..         MOV     R0,#?V0 + 0
+   \   0000D1   79..         MOV     R1,#?V0 + 4
+   \   0000D3   12....       LCALL   ?FLT_DIV
+   \   0000D6   90....       MOV     DPTR,#__Constant_42c80000
+   \   0000D9   78..         MOV     R0,#?V0 + 4
+   \   0000DB   12....       LCALL   ?L_MOV_X
+   \   0000DE   78..         MOV     R0,#?V0 + 0
+   \   0000E0   79..         MOV     R1,#?V0 + 4
+   \   0000E2   12....       LCALL   ?FLT_MUL
+   \   0000E5   7408         MOV     A,#0x8
+   \   0000E7   12....       LCALL   ?XSTACK_DISP0_8
+   \   0000EA   78..         MOV     R0,#?V0 + 0
+   \   0000EC   12....       LCALL   ?L_MOV_TO_X
+    167              
+    168              // 6. 按照 V3.1 规范打包数据到缓冲区
+    169              // pBuf[0..3] = float temp
+    170              // pBuf[4..7] = float rh
+    171              osal_memcpy(pBuf, &temp, 4);
+   \   0000EF                ; Setup parameters for call to function osal_memcpy
+   \   0000EF   740C         MOV     A,#0xc
+   \   0000F1   12....       LCALL   ?XSTACK_DISP0_8
+   \   0000F4   A982         MOV     R1,DPL
+   \   0000F6   AA83         MOV     R2,DPH
+   \   0000F8   89..         MOV     ?V0 + 0,R1
+   \   0000FA   8A..         MOV     ?V0 + 1,R2
+   \   0000FC   75..00       MOV     ?V0 + 2,#0x0
+   \   0000FF   78..         MOV     R0,#?V0 + 0
+   \   000101   12....       LCALL   ?PUSH_XSTACK_I_THREE
+   \   000104   7C04         MOV     R4,#0x4
+   \   000106   7D00         MOV     R5,#0x0
+   \   000108   7403         MOV     A,#0x3
+   \   00010A   12....       LCALL   ?XSTACK_DISP0_8
+   \   00010D   E0           MOVX    A,@DPTR
+   \   00010E   FA           MOV     R2,A
+   \   00010F   A3           INC     DPTR
+   \   000110   E0           MOVX    A,@DPTR
+   \   000111   FB           MOV     R3,A
+   \   000112   12....       LCALL   ??osal_memcpy?relay
+   \   000115   7403         MOV     A,#0x3
+   \   000117   12....       LCALL   ?DEALLOC_XSTACK8
+    172              osal_memcpy(pBuf + 4, &rh, 4);
+   \   00011A                ; Setup parameters for call to function osal_memcpy
+   \   00011A   7408         MOV     A,#0x8
+   \   00011C   12....       LCALL   ?XSTACK_DISP0_8
+   \   00011F   A982         MOV     R1,DPL
+   \   000121   AA83         MOV     R2,DPH
+   \   000123   89..         MOV     ?V0 + 0,R1
+   \   000125   8A..         MOV     ?V0 + 1,R2
+   \   000127   78..         MOV     R0,#?V0 + 0
+   \   000129   12....       LCALL   ?PUSH_XSTACK_I_THREE
+   \   00012C   7C04         MOV     R4,#0x4
+   \   00012E   7D00         MOV     R5,#0x0
+   \   000130   7403         MOV     A,#0x3
+   \   000132   12....       LCALL   ?XSTACK_DISP0_8
+   \   000135   E0           MOVX    A,@DPTR
+   \   000136   2404         ADD     A,#0x4
+   \   000138   FA           MOV     R2,A
+   \   000139   A3           INC     DPTR
+   \   00013A   E0           MOVX    A,@DPTR
+   \   00013B   3400         ADDC    A,#0x0
+   \   00013D   FB           MOV     R3,A
+   \   00013E   12....       LCALL   ??osal_memcpy?relay
+   \   000141   7403         MOV     A,#0x3
+   \   000143   12....       LCALL   ?DEALLOC_XSTACK8
+    173              
+    174              // 7. 返回 Payload 长度
+    175              return 8;
+   \   000146   7908         MOV     R1,#0x8
+   \                     ??i2c_sht30_ReadData_1:
+   \   000148   7410         MOV     A,#0x10
+   \   00014A   12....       LCALL   ?DEALLOC_XSTACK8
+   \   00014D   7F08         MOV     R7,#0x8
+   \   00014F   02....       LJMP    ?BANKED_LEAVE_XDATA
+    176          }
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+   \                     ?Subroutine3:
+   \   000000   12....       LCALL   ?Subroutine4 & 0xFFFF
+   \                     ??CrossCallReturnLabel_9:
+   \   000003   22           RET
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+   \                     ?Subroutine4:
+   \   000000   E9           MOV     A,R1
+   \   000001   F0           MOVX    @DPTR,A
+   \   000002                ; Setup parameters for call to function bsp_I2C_SendAck
+   \   000002                ; Setup parameters for call to function bsp_I2C_SendAck
+   \   000002                ; Setup parameters for call to function bsp_I2C_SendAck
+   \   000002                ; Setup parameters for call to function bsp_I2C_SendAck
+   \   000002                ; Setup parameters for call to function bsp_I2C_SendAck
+   \   000002   7900         MOV     R1,#0x0
+   \   000004   12....       LCALL   ??bsp_I2C_SendAck?relay
+   \   000007                ; Setup parameters for call to function bsp_I2C_ReadByte
+   \   000007                ; Setup parameters for call to function bsp_I2C_ReadByte
+   \   000007                ; Setup parameters for call to function bsp_I2C_ReadByte
+   \   000007                ; Setup parameters for call to function bsp_I2C_ReadByte
+   \   000007                ; Setup parameters for call to function bsp_I2C_ReadByte
+   \   000007   12....       LCALL   ??bsp_I2C_ReadByte?relay
+   \   00000A   22           RET
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+   \                     ?Subroutine1:
+   \   000000   12....       LCALL   ?Subroutine4 & 0xFFFF
+   \                     ??CrossCallReturnLabel_10:
+   \   000003   E9           MOV     A,R1
+   \   000004   22           RET
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     __Constant_477fff00:
+   \   000000   00FF7F47     DD 477FFF00H
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     __Constant_432f0000:
+   \   000000   00002F43     DD 432F0000H
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     __Constant_c2340000:
+   \   000000   000034C2     DD 0C2340000H
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     __Constant_42c80000:
+   \   000000   0000C842     DD 42C80000H
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??i2c_sht30_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    i2c_sht30_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??i2c_sht30_StartMeasurement?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    i2c_sht30_StartMeasurement
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??i2c_sht30_ReadData?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    i2c_sht30_ReadData
+    177          
+
+   Maximum stack usage in bytes:
+
+     Function                   ISTACK PSTACK XSTACK
+     --------                   ------ ------ ------
+     i2c_sht30_Init                 0      0      9
+       -> bsp_I2C_Init              0      0     18
+     i2c_sht30_ReadData             1      0     35
+       -> bsp_I2C_Start             0      0     64
+       -> bsp_I2C_SendByte          0      0     64
+       -> bsp_I2C_GetAck            0      0     64
+       -> bsp_I2C_Stop              0      0     64
+       -> bsp_I2C_ReadByte          0      0     64
+       -> bsp_I2C_SendAck           0      0     64
+       -> bsp_I2C_ReadByte          0      0     64
+       -> bsp_I2C_SendAck           0      0     64
+       -> bsp_I2C_ReadByte          0      0     64
+       -> bsp_I2C_SendAck           0      0     64
+       -> bsp_I2C_ReadByte          0      0     64
+       -> bsp_I2C_SendAck           0      0     64
+       -> bsp_I2C_ReadByte          0      0     64
+       -> bsp_I2C_SendAck           0      0     64
+       -> bsp_I2C_ReadByte          0      0     64
+       -> bsp_I2C_SendAck           0      0     64
+       -> bsp_I2C_Stop              0      0     64
+       -> osal_memcpy               0      0     70
+       -> osal_memcpy               0      0     70
+     i2c_sht30_StartMeasurement     0      0      9
+       -> bsp_I2C_Start             0      0     18
+       -> bsp_I2C_SendByte          0      0     18
+       -> bsp_I2C_GetAck            0      0     18
+       -> bsp_I2C_SendByte          0      0     18
+       -> bsp_I2C_GetAck            0      0     18
+       -> bsp_I2C_SendByte          0      0     18
+       -> bsp_I2C_GetAck            0      0     18
+       -> bsp_I2C_Stop              0      0     18
+       -> bsp_I2C_Stop              0      0     18
+       -> osal_start_timerEx        0      0     18
+
+
+   Segment part sizes:
+
+     Function/Label                     Bytes
+     --------------                     -----
+     sht30_TaskID                          1
+     i2c_sht30_Init                       13
+     ?Subroutine0                          5
+     i2c_sht30_StartMeasurement           60
+     ?Subroutine2                          8
+     i2c_sht30_ReadData                  338
+     ?Subroutine3                          4
+     ?Subroutine4                         11
+     ?Subroutine1                          5
+     __Constant_477fff00                   4
+     __Constant_432f0000                   4
+     __Constant_c2340000                   4
+     __Constant_42c80000                   4
+     ??i2c_sht30_Init?relay                6
+     ??i2c_sht30_StartMeasurement?relay    6
+     ??i2c_sht30_ReadData?relay            6
+
+ 
+ 444 bytes in segment BANKED_CODE
+  18 bytes in segment BANK_RELAYS
+  16 bytes in segment XDATA_ROM_C
+   1 byte  in segment XDATA_Z
+ 
+ 462 bytes of CODE  memory
+   0 bytes of CONST memory (+ 16 bytes shared)
+   1 byte  of XDATA memory
+
+Errors: none
+Warnings: none

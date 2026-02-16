@@ -1,0 +1,26 @@
+{
+  "workspace": {
+    "path": "${workspaceFolder}\\Projects\\zstack\\SE\\SampleApp\\CC2530DB\\SampleApp.eww"
+  },
+  "workspaces": {
+    "${workspaceFolder}\\CC2530IOtest.eww": {
+      "configs": {
+        "${workspaceFolder}\\CC2530IOtest.ewp": "Debug"
+      },
+      "selected": {
+        "path": "${workspaceFolder}\\CC2530IOtest.ewp"
+      }
+    },
+    "${workspaceFolder}\\Projects\\zstack\\SE\\SampleApp\\CC2530DB\\SampleApp.eww": {
+      "configs": {
+        "${workspaceFolder}\\Projects\\zstack\\SE\\SampleApp\\CC2530DB\\SampleApp.ewp": "ESP - Coordinator"
+      },
+      "selected": {
+        "path": "${workspaceFolder}\\Projects\\zstack\\SE\\SampleApp\\CC2530DB\\SampleApp.ewp"
+      }
+    }
+  },
+  "workbench": {
+    "path": "C:\\Program Files (x86)\\IAR Systems\\Embedded Workbench 8.0 Evaluation"
+  }
+}

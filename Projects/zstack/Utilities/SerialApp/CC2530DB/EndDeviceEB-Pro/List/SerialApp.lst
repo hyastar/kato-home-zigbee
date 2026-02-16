@@ -1,0 +1,1582 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.3.10338/W32 for 8051         15/Feb/2026  14:01:46 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  G:\Coding\7 zigbee STM32\Projects\zstack\Utilities #
+#                          \SerialApp\Source\SerialApp.c                      #
+#    Command line       =  -f "G:\Coding\7 zigbee STM32\Projects\zstack\Utili #
+#                          ties\SerialApp\CC2530DB\..\..\..\Tools\CC2530DB\f8 #
+#                          wEndev.cfg" (-DCPU32MHZ -DROOT=__near_func         #
+#                          -DBLINK_LEDS) -f "G:\Coding\7 zigbee               #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\Tools\CC2530DB\f8wConfig.cfg"            #
+#                          (-DSECURE=0 -DZG_SECURE_DYNAMIC=0 -DREFLECTOR      #
+#                          -DDEFAULT_CHANLIST=0x00000800                      #
+#                          -DZDAPP_CONFIG_PAN_ID=0x1223                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116 "-DCONST=const __code"    #
+#                          -DGENERIC=__generic -DRFD_RCVC_ALWAYS_ON=FALSE     #
+#                          -DPOLL_RATE=1000 -DQUEUED_POLL_RATE=100            #
+#                          -DRESPONSE_POLL_RATE=100) -DREJOIN_POLL_RATE=440   #
+#                          "G:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\Source\SerialApp.c" -D ZIGBEEPRO -D    #
+#                          ZDO_ENDDEVICE -D HAL_UART=TRUE -D HAL_ADC=TRUE -D  #
+#                          ZDAPP_CONFIG_PAN_ID=0x4242 -D SERIAL_APP_PORT=0    #
+#                          -D LCD_SUPPORTED -D ZDAPP_CONFIG_PAN_ID=0x4242 -D  #
+#                          DEFAULT_CHANLIST=0x00008000 -D NV_INIT=FALSE -D    #
+#                          NV_RESTORE=FALSE -lC "G:\Coding\7 zigbee           #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \EndDeviceEB-Pro\List\" -lA "G:\Coding\7 zigbee    #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \EndDeviceEB-Pro\List\" --diag_suppress            #
+#                          Pe001,Pa010,Pe069 -o "G:\Coding\7 zigbee           #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \EndDeviceEB-Pro\Obj\" -e --debug --core=plain     #
+#                          --dptr=16,1 --data_model=large                     #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 8 -I "G:\Coding\7 zigbee         #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \" -I "G:\Coding\7 zigbee                          #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\SOURCE\" -I "G:\Coding\7 zigbee                #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\ZMAIN\TI2530DB\" -I "G:\Coding\7 zigbee  #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\MT\" -I "G:\Coding\7    #
+#                          zigbee STM32\Projects\zstack\Utilities\SerialApp\C #
+#                          C2530DB\..\..\..\..\..\COMPONENTS\HAL\INCLUDE\"    #
+#                          -I "G:\Coding\7 zigbee STM32\Projects\zstack\Utili #
+#                          ties\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\ #
+#                          HAL\TARGET\CC2530EB\" -I "G:\Coding\7 zigbee       #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\OSAL\MCU\CCSOC\" -I     #
+#                          "G:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\OSA #
+#                          L\INCLUDE\" -I "G:\Coding\7 zigbee                 #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\STACK\AF\" -I           #
+#                          "G:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\STA #
+#                          CK\NWK\" -I "G:\Coding\7 zigbee                    #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\STACK\SEC\" -I          #
+#                          "G:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\STA #
+#                          CK\SAPI\" -I "G:\Coding\7 zigbee                   #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\STACK\SYS\" -I          #
+#                          "G:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\STA #
+#                          CK\ZDO\" -I "G:\Coding\7 zigbee                    #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\ZMAC\F8W\" -I           #
+#                          "G:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\ZMA #
+#                          C\" -I "G:\Coding\7 zigbee                         #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\SERVICES\SADDR\" -I     #
+#                          "G:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\SER #
+#                          VICES\SDATA\" -I "G:\Coding\7 zigbee               #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\MAC\INCLUDE\" -I        #
+#                          "G:\Coding\7 zigbee STM32\Projects\zstack\Utilitie #
+#                          s\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\MAC #
+#                          \HIGH_LEVEL\" -I "G:\Coding\7 zigbee               #
+#                          STM32\Projects\zstack\Utilities\SerialApp\CC2530DB #
+#                          \..\..\..\..\..\COMPONENTS\MAC\LOW_LEVEL\srf04\"   #
+#                          -I "G:\Coding\7 zigbee STM32\Projects\zstack\Utili #
+#                          ties\SerialApp\CC2530DB\..\..\..\..\..\COMPONENTS\ #
+#                          MAC\LOW_LEVEL\srf04\SINGLE_CHIP\" -Ohz             #
+#                          --require_prototypes                               #
+#    List file          =  G:\Coding\7 zigbee STM32\Projects\zstack\Utilities #
+#                          \SerialApp\CC2530DB\EndDeviceEB-Pro\List\SerialApp #
+#                          .lst                                               #
+#    Object file        =  G:\Coding\7 zigbee STM32\Projects\zstack\Utilities #
+#                          \SerialApp\CC2530DB\EndDeviceEB-Pro\Obj\SerialApp. #
+#                          r51                                                #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+G:\Coding\7 zigbee STM32\Projects\zstack\Utilities\SerialApp\Source\SerialApp.c
+      1          /*********************************************************************
+      2           * INCLUDES
+      3           */
+      4          #include <stdio.h>    // 用于 sprintf
+      5          #include <string.h>   // 用于 strlen
+      6          #include <ioCC2530.h> 
+      7          
+      8          #include "AF.h"
+      9          #include "OnBoard.h"
+     10          #include "OSAL.h"
+     11          #include "OSAL_Memory.h" // 用于 osal_mem_alloc
+     12          #include "OSAL_Tasks.h"
+     13          #include "SerialApp.h"
+     14          #include "ZDApp.h"
+     15          #include "ZDObject.h"
+     16          #include "ZDProfile.h"
+     17          
+     18          #include "hal_drivers.h"
+     19          #include "hal_led.h"
+     20          #include "hal_uart.h"   // (V4.0) 所有设备都需要
+     21          
+     22          // --- 传感器管理层头文件 ---
+     23          #include "sensor.h"
+     24          
+     25          /*********************************************************************
+     26           * MACROS
+     27           */
+     28          
+     29          /*********************************************************************
+     30           * CONSTANTS
+     31           */
+     32          
+     33          #if !defined( SERIAL_APP_PORT )
+     34          #define SERIAL_APP_PORT  0  // (V4.7) 我们将只使用 UART 0
+     35          #endif
+     36          
+     37          // #define HAL_UART_PORT_BRIDGE   HAL_UART_PORT_1
+     38          
+     39          // V3.1 规范波特率 (V4.9 统一使用此波特率)
+     40          #define BRIDGE_BAUD            HAL_UART_BR_115200 
+     41          
+     42          // (V4.7) 移除旧的 9600 波特率定义
+     43          // #if !defined( SERIAL_APP_BAUD )
+     44          // #define SERIAL_APP_BAUD  HAL_UART_BR_9600 
+     45          // #endif
+     46          
+     47          // --- V3.1 更新: 集群列表 ---
+
+   \                                 In  segment XDATA_ROM_C, align 1
+     48          const cId_t SerialApp_ClusterList[SERIALAPP_MAX_CLUSTERS] =
+   \                     SerialApp_ClusterList:
+   \   000000   0100         DW 1
+   \   000002   0200         DW 2
+   \   000004   0300         DW 3
+     49          {
+     50            SENSOR_DATA_CLUSTER,
+     51            CONTROL_CMD_CLUSTER,
+     52            SERIALAPP_OTA_CLUSTER
+     53          };
+     54          
+     55          // --- V3.1 更新: 简单描述符 (集群数量已在 .h 中改为 3) ---
+
+   \                                 In  segment XDATA_ROM_C, align 1
+     56          const SimpleDescriptionFormat_t SerialApp_SimpleDesc =
+   \                     SerialApp_SimpleDesc:
+   \   000000   0B           DB 11
+   \   000001   050F         DW 3845
+   \   000003   0100         DW 1
+   \   000005   00           DB 0
+   \   000006   03           DB 3
+   \   000007   ....         DW SerialApp_ClusterList
+   \   000009   03           DB 3
+   \   00000A   ....         DW SerialApp_ClusterList
+     57          {
+     58            SERIALAPP_ENDPOINT,              //  int   Endpoint;
+     59            SERIALAPP_PROFID,                //  uint16 AppProfId[2];
+     60            SERIALAPP_DEVICEID,              //  uint16 AppDeviceId[2];
+     61            SERIALAPP_DEVICE_VERSION,        //  int   AppDevVer:4;
+     62            SERIALAPP_FLAGS,                 //  int   AppFlags:4;
+     63            SERIALAPP_MAX_CLUSTERS,          //  byte  AppNumInClusters;
+     64            (cId_t *)SerialApp_ClusterList,  //  byte *pAppInClusterList;
+     65            SERIALAPP_MAX_CLUSTERS,          //  byte  AppNumOutClusters; (与 InClusters 保持一致)
+     66            (cId_t *)SerialApp_ClusterList   //  byte *pAppOutClusterList;
+     67          };
+     68          
+     69          // --- V3.1 更新: 端点描述符 ---
+
+   \                                 In  segment XDATA_I, align 1, keep-with-next
+     70          endPointDesc_t SerialApp_epDesc =
+   \                     SerialApp_epDesc:
+   \   000000                DS 6
+   \   000006                REQUIRE `?<Initializer for SerialApp_epDesc>`
+   \   000006                REQUIRE __INIT_XDATA_I
+     71          {
+     72            SERIALAPP_ENDPOINT,
+     73           &SerialApp_TaskID,
+     74            (SimpleDescriptionFormat_t *)&SerialApp_SimpleDesc,
+     75            noLatencyReqs
+     76          };
+     77          
+     78          /*********************************************************************
+     79           * TYPEDEFS
+     80           */
+     81          
+     82          /*********************************************************************
+     83           * GLOBAL VARIABLES
+     84           */
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     85          devStates_t SampleApp_NwkState;   
+   \                     SampleApp_NwkState:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     86          uint8 SerialApp_TaskID;           // 任务 ID.
+   \                     SerialApp_TaskID:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+     87          
+     88          /*********************************************************************
+     89           * EXTERNAL VARIABLES
+     90           */
+     91          
+     92          /*********************************************************************
+     93           * EXTERNAL FUNCTIONS
+     94           */
+     95          
+     96          /*********************************************************************
+     97           * LOCAL VARIABLES
+     98           */
+     99          
+    100          // --- 节点: 传感器数据发送的目标地址 (协调器) ---
+    101          #if !defined(ZDO_COORDINATOR)
+
+   \                                 In  segment XDATA_I, align 1, keep-with-next
+    102          static afAddrType_t SerialApp_CoordAddr =
+   \                     SerialApp_CoordAddr:
+   \   000000                DS 12
+   \   00000C                REQUIRE `?<Initializer for SerialApp_CoordAddr>`
+   \   00000C                REQUIRE __INIT_XDATA_I
+    103          {
+    104            .addrMode = (afAddrMode_t)Addr16Bit,
+    105            .endPoint = SERIALAPP_ENDPOINT, // 目标端点 11
+    106            .addr.shortAddr = 0x0000        // 0x0000 永远是协调器的短地址
+    107          };
+    108          
+    109          // --- 节点: 传感器数据包的事务 ID (防止重复) ---
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+    110          static uint8 SerialApp_TransID = 0;
+   \                     SerialApp_TransID:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+    111          #endif // !defined(ZDO_COORDINATOR)
+    112          
+    113          
+    114          /*********************************************************************
+    115           * LOCAL FUNCTIONS
+    116           */
+    117          
+    118          // (节点) V3.1 辅助函数: 打包 TLV 并发送数据
+    119          #if !defined(ZDO_COORDINATOR)
+    120          static void SerialApp_SendTLVData(uint8 *payloadData, uint8 payloadLen);
+    121          #endif
+    122          
+    123          // (协调器) V3.1 消息处理: 解析 TLV 并打印
+    124          #if defined(ZDO_COORDINATOR)
+    125          static void SerialApp_ProcessMSGCmd( afIncomingMSGPacket_t *pkt );
+    126          #endif // ZDO_COORDINATOR
+    127          
+    128          
+    129          // (协调器) V4.7: V3.1 规范 链路 B 函数 (运行在 UART 0)
+    130          #if defined(ZDO_COORDINATOR)
+    131          
+    132          /**
+    133           * @brief (V4.7) UART 接收回调函数 (占位符, 专用于 UART 0)
+    134           */
+    135          static void SerialApp_UART_CB_BRIDGE(uint8 port, uint8 event);
+    136          
+    137          /**
+    138           * @brief (V4.3) 解析来自 STM32 的下行帧 (占位符)
+    139           */
+    140          static void ParseDownlinkFrame(uint8 *frameData, uint8 frameLen);
+    141          
+    142          /**
+    143           * @brief (V4.3) 向 STM32 发送上行帧 (封装 链路 B)
+    144           */
+    145          static void SendUplinkFrame(uint16 srcAddr, uint8 *payload, uint8 payloadLen);
+    146          
+    147          /**
+    148           * @brief (V4.3) 向 STM32 发送心跳帧 (封装 链路 B)
+    149           */
+    150          static void SendHeartbeat(void);
+    151          
+    152          /**
+    153           * @brief (V4.3) V3.1 规范: CRC-16/MODBUS 计算
+    154           */
+    155          static uint16 crc16_modbus(const uint8 *data, uint16 len);
+    156          
+    157          // V3.1 规范: CRC-16 查表 [cite: STM32-Zigbee混合通信规范V3.1(OTA).md, section 3.6]
+    158          // (V4.8) 修复这个被截断的表
+    159          static const uint16 crc16_table[256] = {
+    160              0x0000, 0xC0C1, 0xC181, 0x0140, 0xC301, 0x03C0, 0x0280, 0xC241,
+    161              0xC601, 0x06C0, 0x0780, 0xC741, 0x0500, 0xC5C1, 0xC481, 0x0440,
+    162              0xCC01, 0x0CC0, 0x0D80, 0xCD41, 0x0F00, 0xCFC1, 0xCE81, 0x0E40,
+    163              0x0A00, 0xCAC1, 0xCB81, 0x0B40, 0xC901, 0x09C0, 0x0880, 0xC841,
+    164              0xD801, 0x18C0, 0x1980, 0xD941, 0x1B00, 0xDBC1, 0xDA81, 0x1A40,
+    165              0x1E00, 0xDEC1, 0xDF81, 0x1F40, 0xDD01, 0x1DC0, 0x1C80, 0xDC41,
+    166              0x1400, 0xD4C1, 0xD581, 0x1540, 0xD701, 0x17C0, 0x1680, 0xD641,
+    167              0xD201, 0x12C0, 0x1380, 0xD341, 0x1100, 0xD1C1, 0xD081, 0x1040,
+    168              0xF001, 0x30C0, 0x3180, 0xF141, 0x3300, 0xF3C1, 0xF281, 0x3240,
+    169              0x3600, 0xF6C1, 0xF781, 0x3740, 0xF501, 0x35C0, 0x3480, 0xF441,
+    170              0x3C00, 0xFCC1, 0xFD81, 0x3D40, 0xFF01, 0x3FC0, 0x3E80, 0xFE41,
+    171              0xFA01, 0x3AC0, 0x3B80, 0xFB41, 0x3900, 0xF9C1, 0xF881, 0x3840,
+    172              0x2800, 0xE8C1, 0xE981, 0x2940, 0xEB01, 0x2BC0, 0x2A80, 0xEA41,
+    173              0xEE01, 0x2EC0, 0x2F80, 0xEF41, 0x2D00, 0xEDC1, 0xEC81, 0x2C40,
+    174              0xE401, 0x24C0, 0x2580, 0xE541, 0x2700, 0xE7C1, 0xE681, 0x2640,
+    175              0x2200, 0xE2C1, 0xE381, 0x2340, 0xE101, 0x21C0, 0x2080, 0xE041,
+    176              0xA001, 0x60C0, 0x6180, 0xA141, 0x6300, 0xA3C1, 0xA281, 0x6240,
+    177              0x6600, 0xA6C1, 0xA781, 0x6740, 0xA501, 0x65C0, 0x6480, 0xA441,
+    178              0x6C00, 0xACC1, 0xAD81, 0x6D40, 0xAF01, 0x6FC0, 0x6E80, 0xAE41,
+    179              0xAA01, 0x6AC0, 0x6B80, 0xAB41, 0x6900, 0xA9C1, 0xA881, 0x6840,
+    180              0x7800, 0xB8C1, 0xB981, 0x7940, 0xBB01, 0x7BC0, 0x7A80, 0xBA41,
+    181              0xBE01, 0x7EC0, 0x7F80, 0xBF41, 0x7D00, 0xBDC1, 0xBC81, 0x7C40,
+    182              0xB401, 0x74C0, 0x7580, 0xB541, 0x7700, 0xB7C1, 0xB681, 0x7640,
+    183              0x7200, 0xB2C1, 0xB381, 0x7340, 0xB101, 0x71C0, 0x7080, 0xB041,
+    184              0x5000, 0x90C1, 0x9181, 0x5140, 0x9301, 0x53C0, 0x5280, 0x9241,
+    185              0x9601, 0x56C0, 0x5780, 0x9741, 0x5500, 0x95C1, 0x9481, 0x5440,
+    186              0x9C01, 0x5CC0, 0x5D80, 0x9D41, 0x5F00, 0x9FC1, 0x9E81, 0x5E40,
+    187              0x5A00, 0x9AC1, 0x9B81, 0x5B40, 0x9901, 0x59C0, 0x5880, 0x9841,
+    188              0x8801, 0x48C0, 0x4980, 0x8941, 0x4B00, 0x8BC1, 0x8A81, 0x4A40,
+    189              0x4E00, 0x8EC1, 0x8F81, 0x4F40, 0x8D01, 0x4DC0, 0x4C80, 0x8C41,
+    190              0x4400, 0x84C1, 0x8581, 0x4540, 0x8701, 0x47C0, 0x4680, 0x8641,
+    191              0x8201, 0x42C0, 0x4380, 0x8341, 0x4100, 0x81C1, 0x8081, 0x4040
+    192          };
+    193          
+    194          #endif // ZDO_COORDINATOR
+    195          
+    196          
+    197          /*********************************************************************
+    198           * @fn      SerialApp_Init
+    199           *
+    200           * @brief   应用任务初始化函数。
+    201           *
+    202           * @param   task_id - OSAL 分配的任务 ID.
+    203           *
+    204           * @return  无
+    205           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+    206          void SerialApp_Init( uint8 task_id )
+   \                     SerialApp_Init:
+    207          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 29
+   \   000005   74E3         MOV     A,#-0x1d
+   \   000007   12....       LCALL   ?ALLOC_XSTACK8
+   \   00000A   E9           MOV     A,R1
+   \   00000B   FE           MOV     R6,A
+    208            SerialApp_TaskID = task_id;
+   \   00000C   90....       MOV     DPTR,#SerialApp_TaskID
+   \   00000F   F0           MOVX    @DPTR,A
+    209            SampleApp_NwkState = DEV_INIT;       
+   \   000010   90....       MOV     DPTR,#SampleApp_NwkState
+   \   000013   7401         MOV     A,#0x1
+   \   000015   F0           MOVX    @DPTR,A
+    210            
+    211            // 注册 AF 端点
+    212            afRegister( (endPointDesc_t *)&SerialApp_epDesc );
+   \   000016                ; Setup parameters for call to function afRegister
+   \   000016   7A..         MOV     R2,#SerialApp_epDesc & 0xff
+   \   000018   7B..         MOV     R3,#(SerialApp_epDesc >> 8) & 0xff
+   \   00001A   12....       LCALL   ??afRegister?relay
+    213          
+    214            // (V4.7) --- 协调器: 配置 单串口 (UART 0) ---
+    215          #if defined(ZDO_COORDINATOR)
+    216            {
+    217              halUARTCfg_t uartConfig;
+    218              
+    219              // --- 0. 配置外设引脚映射 (UART 0 @ 备用位置 1) ---
+    220              // (U0CFG = 0, U1CFG = 0)
+    221              PERCFG &= ~0x03; // 确保 UART0 和 UART1 都在备用位置 1
+    222              
+    223              // --- 1. 配置 桥接数据端口 (UART 0 @ P0.2/P0.3, 115200 波特率) ---
+    224              P0SEL |= 0x0C;   // 0b00001100: P0.2 和 P0.3 设置为外设功能
+    225              P0DIR &= ~0x04;  // P0.2 (RXD) 设置为输入
+    226              P0DIR |= 0x08;   // P0.3 (TXD) 设置为输出
+    227              
+    228              // (V4.7) 确保 P0 优先于 P2
+    229              P2DIR &= ~0XC0;
+    230            
+    231              uartConfig.configured           = TRUE;
+    232              uartConfig.baudRate             = BRIDGE_BAUD; // (V4.7) 关键: 修改为 115200
+    233              uartConfig.flowControl          = FALSE;
+    234              uartConfig.flowControlThreshold = 0;
+    235              uartConfig.rx.maxBufSize        = 128;   // (V4.7) 关键: 开启接收
+    236              uartConfig.tx.maxBufSize        = 128;
+    237              uartConfig.idleTimeout          = 6;
+    238              uartConfig.intEnable            = TRUE;  // (V4.7) 关键: 开启中断
+    239              uartConfig.callBackFunc         = SerialApp_UART_CB_BRIDGE; // (V4.7) 关键: 设置回调
+    240              HalUARTOpen (SERIAL_APP_PORT, &uartConfig); // 打开 UART 0
+    241              
+    242              
+    243              // (V4.3) 启动 V3.1 规范心跳定时器
+    244              osal_start_timerEx(SerialApp_TaskID, HEARTBEAT_EVT, 5000);
+    245            }
+    246            
+    247            // (V4.9) --- 终端/路由: 配置 调试 UART (UART 0) @ 115200 ---
+    248          #else 
+    249            {
+    250              halUARTCfg_t uartConfig;
+    251            
+    252              // 路由/终端 统一使用 115200 波特率
+    253              uartConfig.configured           = TRUE;
+   \   00001D   85..82       MOV     DPL,?XSP + 0
+   \   000020   85..83       MOV     DPH,?XSP + 1
+   \   000023   7401         MOV     A,#0x1
+   \   000025   F0           MOVX    @DPTR,A
+    254              uartConfig.baudRate             = BRIDGE_BAUD; 
+   \   000026   12....       LCALL   ?XSTACK_DISP0_8
+   \   000029   7404         MOV     A,#0x4
+   \   00002B   F0           MOVX    @DPTR,A
+    255              uartConfig.flowControl          = FALSE;
+   \   00002C   7402         MOV     A,#0x2
+   \   00002E   12....       LCALL   ?XSTACK_DISP0_8
+   \   000031   E4           CLR     A
+   \   000032   F0           MOVX    @DPTR,A
+    256              uartConfig.flowControlThreshold = 0;
+   \   000033   7403         MOV     A,#0x3
+   \   000035   12....       LCALL   ?XSTACK_DISP0_8
+   \   000038   E4           CLR     A
+   \   000039   F0           MOVX    @DPTR,A
+   \   00003A   A3           INC     DPTR
+   \   00003B   F0           MOVX    @DPTR,A
+    257              uartConfig.rx.maxBufSize        = 0; // 节点默认不接收串口数据
+   \   00003C   740A         MOV     A,#0xa
+   \   00003E   12....       LCALL   ?XSTACK_DISP0_8
+   \   000041   E4           CLR     A
+   \   000042   F0           MOVX    @DPTR,A
+   \   000043   A3           INC     DPTR
+   \   000044   F0           MOVX    @DPTR,A
+    258              uartConfig.tx.maxBufSize        = 128;
+   \   000045   7412         MOV     A,#0x12
+   \   000047   12....       LCALL   ?XSTACK_DISP0_8
+   \   00004A   7480         MOV     A,#-0x80
+   \   00004C   F0           MOVX    @DPTR,A
+   \   00004D   A3           INC     DPTR
+   \   00004E   E4           CLR     A
+   \   00004F   F0           MOVX    @DPTR,A
+    259              uartConfig.idleTimeout          = 6;
+   \   000050   7405         MOV     A,#0x5
+   \   000052   12....       LCALL   ?XSTACK_DISP0_8
+   \   000055   7406         MOV     A,#0x6
+   \   000057   F0           MOVX    @DPTR,A
+    260              uartConfig.intEnable            = FALSE;
+   \   000058   7416         MOV     A,#0x16
+   \   00005A   12....       LCALL   ?XSTACK_DISP0_8
+   \   00005D   E4           CLR     A
+   \   00005E   F0           MOVX    @DPTR,A
+    261              uartConfig.callBackFunc         = NULL; 
+   \   00005F   741B         MOV     A,#0x1b
+   \   000061   12....       LCALL   ?XSTACK_DISP0_8
+   \   000064   E4           CLR     A
+   \   000065   F0           MOVX    @DPTR,A
+   \   000066   A3           INC     DPTR
+   \   000067   F0           MOVX    @DPTR,A
+    262              HalUARTOpen (SERIAL_APP_PORT, &uartConfig);
+   \   000068                ; Setup parameters for call to function HalUARTOpen
+   \   000068   85..82       MOV     DPL,?XSP + 0
+   \   00006B   85..83       MOV     DPH,?XSP + 1
+   \   00006E   AA82         MOV     R2,DPL
+   \   000070   AB83         MOV     R3,DPH
+   \   000072   F9           MOV     R1,A
+   \   000073   12....       LCALL   ??HalUARTOpen?relay
+    263            }
+    264          #endif // ZDO_COORDINATOR
+    265          
+    266            
+    267            //  --- 移除所有协调器的启动打印信息 ---
+    268            #if defined(ZDO_COORDINATOR)
+    269              // HalUARTWrite(SERIAL_APP_PORT, (uint8*)"Coordinator Ready (V4.7 Single UART)\r\n", 39);
+    270            #elif defined(ZDO_ENDDEVICE)
+    271              //  路由/终端的打印信息是保留的
+    272              HalUARTWrite(SERIAL_APP_PORT, (uint8*)"EndDevice Ready (V4.9 UART@115200)\r\n", 36);
+   \   000076                ; Setup parameters for call to function HalUARTWrite
+   \   000076   7C24         MOV     R4,#0x24
+   \   000078   7D00         MOV     R5,#0x0
+   \   00007A   7A..         MOV     R2,#`?<Constant "EndDevice Ready (V4.9...">` & 0xff
+   \   00007C   7B..         MOV     R3,#(`?<Constant "EndDevice Ready (V4.9...">` >> 8) & 0xff
+   \   00007E   7900         MOV     R1,#0x0
+   \   000080   12....       LCALL   ??HalUARTWrite?relay
+    273            #else
+    274              HalUARTWrite(SERIAL_APP_PORT, (uint8*)"Router Ready (V4.9 UART@115200)\r\n", 33);
+    275            #endif
+    276          
+    277            // --- 初始化传感器管理层 ---
+    278            Sensor_Init( task_id );
+   \   000083                ; Setup parameters for call to function Sensor_Init
+   \   000083   EE           MOV     A,R6
+   \   000084   F9           MOV     R1,A
+   \   000085   12....       LCALL   ??Sensor_Init?relay
+    279          }
+   \   000088   741D         MOV     A,#0x1d
+   \   00008A   12....       LCALL   ?DEALLOC_XSTACK8
+   \   00008D   7F01         MOV     R7,#0x1
+   \   00008F   02....       LJMP    ?BANKED_LEAVE_XDATA
+    280          
+    281          /*********************************************************************
+    282           * @fn      SerialApp_ProcessEvent
+    283           *
+    284           * @brief   应用任务事件处理器。
+    285           *
+    286           * @param   task_id  - 任务 ID.
+    287           * @param   events   - 事件位图.
+    288           *
+    289           * @return  未处理的事件.
+    290           */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+    291          UINT16 SerialApp_ProcessEvent( uint8 task_id, UINT16 events )
+   \                     SerialApp_ProcessEvent:
+    292          {
+   \   000000   74F0         MOV     A,#-0x10
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 16
+   \   000005                ; Auto size: 139
+   \   000005   7475         MOV     A,#0x75
+   \   000007   12....       LCALL   ?ALLOC_XSTACK8
+   \   00000A   EA           MOV     A,R2
+   \   00000B   FE           MOV     R6,A
+   \   00000C   EB           MOV     A,R3
+   \   00000D   FF           MOV     R7,A
+    293            (void)task_id;  // 未使用的参数
+    294            
+    295            if ( events & SYS_EVENT_MSG )
+   \   00000E   5480         ANL     A,#0x80
+   \   000010   6003         JZ      $+5
+   \   000012   02....       LJMP    ??SerialApp_ProcessEvent_0 & 0xFFFF
+    296            {
+    297              afIncomingMSGPacket_t *MSGpkt;
+    298          
+    299              while ( (MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( SerialApp_TaskID )) )
+    300              {
+    301                switch ( MSGpkt->hdr.event )
+    302                {
+    303                case AF_INCOMING_MSG_CMD:
+    304                  // --- (V4.5) 协调器: 处理传入的 Zigbee 消息 (双口转发) ---
+    305          #if defined(ZDO_COORDINATOR)
+    306                  SerialApp_ProcessMSGCmd( MSGpkt );
+    307          #endif
+    308                  break;
+    309                  
+    310                case ZDO_STATE_CHANGE:
+    311                  SampleApp_NwkState = (devStates_t)(MSGpkt->hdr.status);
+    312                  
+    313                  // (V4.0) --- 打印网络状态变化 (调试信息) ---
+    314                  {
+    315                    // (V4.7) 协调器不再打印状态, 只让 路由/终端 打印
+    316          #if !defined(ZDO_COORDINATOR)
+    317                    char printBuf[40]; // 局部缓冲区
+    318                    
+    319                    if ( (SampleApp_NwkState == DEV_ZB_COORD)      // 0x09
+    320                        || (SampleApp_NwkState == DEV_ROUTER)        // 0x07
+    321                        || (SampleApp_NwkState == DEV_END_DEVICE) ) // 0x06
+    322                    {
+    323                        // 设备已入网
+    324                        sprintf(printBuf, "Network: Joined/Formed (State: 0x%02X)\r\n", SampleApp_NwkState);
+    325                        HalUARTWrite(SERIAL_APP_PORT, (uint8*)printBuf, strlen(printBuf)); 
+    326                        
+    327                        HalLedSet(HAL_LED_1, HAL_LED_MODE_ON);
+    328                        
+    329                        // --- 节点: 启动传感器周期性读取 ---
+    330                        Sensor_StartPeriodic();
+    331                    }
+    332                    else
+    333                    {
+    334                        sprintf(printBuf, "Network: State changed (State: 0x%02X)\r\n", SampleApp_NwkState);
+    335                        HalUARTWrite(SERIAL_APP_PORT, (uint8*)printBuf, strlen(printBuf)); 
+    336                        HalLedSet(HAL_LED_1, HAL_LED_MODE_OFF); 
+    337                    }
+    338          #else
+    339                    // (V4.7) 协调器入网后, 只亮灯, 不打印
+    340                    if ( (SampleApp_NwkState == DEV_ZB_COORD) )
+    341                    {
+    342                        HalLedSet(HAL_LED_1, HAL_LED_MODE_ON);
+    343                    }
+    344                    else
+    345                    {
+    346                        HalLedSet(HAL_LED_1, HAL_LED_MODE_OFF);
+    347                    }
+    348          #endif // !defined(ZDO_COORDINATOR)
+    349                  }
+    350                  break;
+    351          
+    352                default:
+    353                  break;
+    354                }
+    355          
+    356                // 释放消息
+    357                osal_msg_deallocate( (uint8 *)MSGpkt );
+    358              }
+    359          
+    360              return ( events ^ SYS_EVENT_MSG );
+    361            }
+    362          
+    363            // --- (V4.1) 周期性传感器读取事件 (路由/终端) ---
+    364            if ( events & SENSOR_READ_EVT )
+   \   000015   EE           MOV     A,R6
+   \   000016   5404         ANL     A,#0x4
+   \   000018   7003         JNZ     $+5
+   \   00001A   02....       LJMP    ??SerialApp_ProcessEvent_1 & 0xFFFF
+    365            {
+    366          #if !defined(ZDO_COORDINATOR)
+    367              // (V4.1) --- 1. 每 5 秒打印一次当前网络状态 ---
+    368              {
+    369                  char printBuf[40];
+    370                  sprintf(printBuf, "Status: NwkState = 0x%02X\r\n", SampleApp_NwkState);
+   \   00001D                ; Setup parameters for call to function sprintf
+   \   00001D   90....       MOV     DPTR,#SampleApp_NwkState
+   \   000020   E0           MOVX    A,@DPTR
+   \   000021   F5..         MOV     ?V0 + 0,A
+   \   000023   75..00       MOV     ?V0 + 1,#0x0
+   \   000026   78..         MOV     R0,#?V0 + 0
+   \   000028   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   00002B   7C..         MOV     R4,#`?<Constant "Status: NwkState = 0x...">` & 0xff
+   \   00002D   7D..         MOV     R5,#(`?<Constant "Status: NwkState = 0x...">` >> 8) & 0xff
+   \   00002F   7415         MOV     A,#0x15
+   \   000031   12....       LCALL   ?XSTACK_DISP0_8
+   \   000034   AA82         MOV     R2,DPL
+   \   000036   AB83         MOV     R3,DPH
+   \   000038   12....       LCALL   ??sprintf?relay
+   \   00003B   7402         MOV     A,#0x2
+   \   00003D   12....       LCALL   ?DEALLOC_XSTACK8
+    371                  HalUARTWrite(SERIAL_APP_PORT, (uint8*)printBuf, strlen(printBuf));
+   \   000040                ; Setup parameters for call to function HalUARTWrite
+   \   000040                ; Setup parameters for call to function strlen
+   \   000040   7413         MOV     A,#0x13
+   \   000042   12....       LCALL   ?XSTACK_DISP0_8
+   \   000045   12....       LCALL   ?Subroutine0 & 0xFFFF
+    372              }
+   \                     ??CrossCallReturnLabel_0:
+   \   000048   12....       LCALL   ?XSTACK_DISP0_8
+   \   00004B   AA82         MOV     R2,DPL
+   \   00004D   AB83         MOV     R3,DPH
+   \   00004F   7900         MOV     R1,#0x0
+   \   000051   12....       LCALL   ??HalUARTWrite?relay
+    373              
+    374              // 2. 调用传感器层开始测量
+    375              Sensor_StartMeasurement();
+   \   000054                ; Setup parameters for call to function Sensor_StartMeasurement
+   \   000054   12....       LCALL   ??Sensor_StartMeasurement?relay
+    376          #endif // !defined(ZDO_COORDINATOR)
+    377              
+    378              return ( events ^ SENSOR_READ_EVT );
+   \   000057   EE           MOV     A,R6
+   \   000058   6404         XRL     A,#0x4
+   \                     ??SerialApp_ProcessEvent_2:
+   \   00005A   FA           MOV     R2,A
+   \   00005B   EF           MOV     A,R7
+   \                     ??SerialApp_ProcessEvent_3:
+   \   00005C   FB           MOV     R3,A
+   \   00005D   02....       LJMP    ??SerialApp_ProcessEvent_4 & 0xFFFF
+    379            }
+   \                     ??SerialApp_ProcessEvent_5:
+   \   000060                ; Setup parameters for call to function sprintf
+   \   000060   78..         MOV     R0,#?V0 + 2
+   \   000062   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   000065   7C..         MOV     R4,#`?<Constant "Network: State change...">` & 0xff
+   \   000067   7D..         MOV     R5,#(`?<Constant "Network: State change...">` >> 8) & 0xff
+   \   000069   7415         MOV     A,#0x15
+   \   00006B   12....       LCALL   ?XSTACK_DISP0_8
+   \   00006E   AA82         MOV     R2,DPL
+   \   000070   AB83         MOV     R3,DPH
+   \   000072   12....       LCALL   ??sprintf?relay
+   \   000075   7402         MOV     A,#0x2
+   \   000077   12....       LCALL   ?DEALLOC_XSTACK8
+   \   00007A                ; Setup parameters for call to function HalUARTWrite
+   \   00007A                ; Setup parameters for call to function strlen
+   \   00007A   7413         MOV     A,#0x13
+   \   00007C   12....       LCALL   ?XSTACK_DISP0_8
+   \   00007F   12....       LCALL   ?Subroutine0 & 0xFFFF
+   \                     ??CrossCallReturnLabel_1:
+   \   000082   12....       LCALL   ?XSTACK_DISP0_8
+   \   000085   AA82         MOV     R2,DPL
+   \   000087   AB83         MOV     R3,DPH
+   \   000089   7900         MOV     R1,#0x0
+   \   00008B   12....       LCALL   ??HalUARTWrite?relay
+   \   00008E                ; Setup parameters for call to function HalLedSet
+   \   00008E   7A00         MOV     R2,#0x0
+   \   000090   7901         MOV     R1,#0x1
+   \   000092   12....       LCALL   ??HalLedSet?relay
+   \                     ??SerialApp_ProcessEvent_6:
+   \   000095                ; Setup parameters for call to function osal_msg_deallocate
+   \   000095   AA..         MOV     R2,?V0 + 0
+   \   000097   AB..         MOV     R3,?V0 + 1
+   \   000099   12....       LCALL   ??osal_msg_deallocate?relay
+   \                     ??SerialApp_ProcessEvent_0:
+   \   00009C                ; Setup parameters for call to function osal_msg_receive
+   \   00009C   90....       MOV     DPTR,#SerialApp_TaskID
+   \   00009F   E0           MOVX    A,@DPTR
+   \   0000A0   F9           MOV     R1,A
+   \   0000A1   12....       LCALL   ??osal_msg_receive?relay
+   \   0000A4   8A..         MOV     ?V0 + 0,R2
+   \   0000A6   8B..         MOV     ?V0 + 1,R3
+   \   0000A8   EA           MOV     A,R2
+   \   0000A9   45..         ORL     A,?V0 + 1
+   \   0000AB   605C         JZ      ??SerialApp_ProcessEvent_7
+   \   0000AD   8A82         MOV     DPL,R2
+   \   0000AF   8B83         MOV     DPH,R3
+   \   0000B1   E0           MOVX    A,@DPTR
+   \   0000B2   64D1         XRL     A,#0xd1
+   \   0000B4   70DF         JNZ     ??SerialApp_ProcessEvent_6
+   \   0000B6   A3           INC     DPTR
+   \   0000B7   E0           MOVX    A,@DPTR
+   \   0000B8   90....       MOV     DPTR,#SampleApp_NwkState
+   \   0000BB   F0           MOVX    @DPTR,A
+   \   0000BC   F5..         MOV     ?V0 + 2,A
+   \   0000BE   75..00       MOV     ?V0 + 3,#0x0
+   \   0000C1   6409         XRL     A,#0x9
+   \   0000C3   600A         JZ      ??SerialApp_ProcessEvent_8
+   \   0000C5   E0           MOVX    A,@DPTR
+   \   0000C6   6407         XRL     A,#0x7
+   \   0000C8   6005         JZ      ??SerialApp_ProcessEvent_8
+   \   0000CA   E0           MOVX    A,@DPTR
+   \   0000CB   6406         XRL     A,#0x6
+   \   0000CD   7091         JNZ     ??SerialApp_ProcessEvent_5
+   \                     ??SerialApp_ProcessEvent_8:
+   \   0000CF                ; Setup parameters for call to function sprintf
+   \   0000CF   78..         MOV     R0,#?V0 + 2
+   \   0000D1   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0000D4   7C..         MOV     R4,#`?<Constant "Network: Joined/Forme...">` & 0xff
+   \   0000D6   7D..         MOV     R5,#(`?<Constant "Network: Joined/Forme...">` >> 8) & 0xff
+   \   0000D8   7415         MOV     A,#0x15
+   \   0000DA   12....       LCALL   ?XSTACK_DISP0_8
+   \   0000DD   AA82         MOV     R2,DPL
+   \   0000DF   AB83         MOV     R3,DPH
+   \   0000E1   12....       LCALL   ??sprintf?relay
+   \   0000E4   7402         MOV     A,#0x2
+   \   0000E6   12....       LCALL   ?DEALLOC_XSTACK8
+   \   0000E9                ; Setup parameters for call to function HalUARTWrite
+   \   0000E9                ; Setup parameters for call to function strlen
+   \   0000E9   7413         MOV     A,#0x13
+   \   0000EB   12....       LCALL   ?XSTACK_DISP0_8
+   \   0000EE   12....       LCALL   ?Subroutine0 & 0xFFFF
+   \                     ??CrossCallReturnLabel_2:
+   \   0000F1   12....       LCALL   ?XSTACK_DISP0_8
+   \   0000F4   AA82         MOV     R2,DPL
+   \   0000F6   AB83         MOV     R3,DPH
+   \   0000F8   7900         MOV     R1,#0x0
+   \   0000FA   12....       LCALL   ??HalUARTWrite?relay
+   \   0000FD                ; Setup parameters for call to function HalLedSet
+   \   0000FD   7A01         MOV     R2,#0x1
+   \   0000FF   7901         MOV     R1,#0x1
+   \   000101   12....       LCALL   ??HalLedSet?relay
+   \   000104                ; Setup parameters for call to function Sensor_StartPeriodic
+   \   000104   12....       LCALL   ??Sensor_StartPeriodic?relay
+   \   000107   808C         SJMP    ??SerialApp_ProcessEvent_6
+   \                     ??SerialApp_ProcessEvent_7:
+   \   000109   EE           MOV     A,R6
+   \   00010A   FA           MOV     R2,A
+   \   00010B   EF           MOV     A,R7
+   \   00010C   6480         XRL     A,#0x80
+   \   00010E   02....       LJMP    ??SerialApp_ProcessEvent_3 & 0xFFFF
+    380            
+    381            // --- (V4.1) 传感器数据就绪事件 (路由/终端) ---
+    382            if ( events & SHT30_DATA_READY_EVT )
+   \                     ??SerialApp_ProcessEvent_1:
+   \   000111   EE           MOV     A,R6
+   \   000112   5410         ANL     A,#0x10
+   \   000114   7003         JNZ     $+5
+   \   000116   02....       LJMP    ??SerialApp_ProcessEvent_9 & 0xFFFF
+    383            {
+    384          #if !defined(ZDO_COORDINATOR)
+    385              
+    386              uint8 payloadData[10]; 
+    387              uint8 payloadLen;
+    388              
+    389              payloadLen = Sensor_ReadData(payloadData);
+   \   000119                ; Setup parameters for call to function Sensor_ReadData
+   \   000119   7409         MOV     A,#0x9
+   \   00011B   12....       LCALL   ?XSTACK_DISP0_8
+   \   00011E   AA82         MOV     R2,DPL
+   \   000120   AB83         MOV     R3,DPH
+   \   000122   12....       LCALL   ??Sensor_ReadData?relay
+   \   000125   E9           MOV     A,R1
+   \   000126   85..82       MOV     DPL,?XSP + 0
+   \   000129   85..83       MOV     DPH,?XSP + 1
+   \   00012C   F0           MOVX    @DPTR,A
+    390          
+    391              if (payloadLen > 0)
+   \   00012D   7003         JNZ     $+5
+   \   00012F   02....       LJMP    ??SerialApp_ProcessEvent_10 & 0xFFFF
+    392              {
+    393                // (V4.0) --- 3. 在本地打印传感器数据 ---
+    394                {
+    395                  char printBuf[80];
+    396                  uint8 deviceType = (uint8)Sensor_GetDeviceType();
+   \   000132                ; Setup parameters for call to function Sensor_GetDeviceType
+   \   000132   12....       LCALL   ??Sensor_GetDeviceType?relay
+   \   000135   E9           MOV     A,R1
+   \   000136   F8           MOV     R0,A
+    397                  
+    398                  if (deviceType == DEVICE_TYPE_SHT30 && payloadLen == 8) // SHT30
+   \   000137   8882         MOV     DPL,R0
+   \   000139   8582..       MOV     ?V0 + 0,DPL
+   \   00013C   75..00       MOV     ?V0 + 1,#0x0
+   \   00013F   7401         MOV     A,#0x1
+   \   000141   68           XRL     A,R0
+   \   000142   6003         JZ      $+5
+   \   000144   02....       LJMP    ??SerialApp_ProcessEvent_11 & 0xFFFF
+   \   000147   85..82       MOV     DPL,?XSP + 0
+   \   00014A   85..83       MOV     DPH,?XSP + 1
+   \   00014D   E0           MOVX    A,@DPTR
+   \   00014E   6408         XRL     A,#0x8
+   \   000150   6003         JZ      $+5
+   \   000152   02....       LJMP    ??SerialApp_ProcessEvent_12 & 0xFFFF
+    399                  {
+    400                    float temp, humi;
+    401                    osal_memcpy(&temp, &payloadData[0], 4);
+   \   000155                ; Setup parameters for call to function osal_memcpy
+   \   000155   7409         MOV     A,#0x9
+   \   000157   12....       LCALL   ?XSTACK_DISP0_8
+   \   00015A   A982         MOV     R1,DPL
+   \   00015C   AA83         MOV     R2,DPH
+   \   00015E   89..         MOV     ?V0 + 0,R1
+   \   000160   8A..         MOV     ?V0 + 1,R2
+   \   000162   75..00       MOV     ?V0 + 2,#0x0
+   \   000165   78..         MOV     R0,#?V0 + 0
+   \   000167   12....       LCALL   ?PUSH_XSTACK_I_THREE
+   \   00016A   7C04         MOV     R4,#0x4
+   \   00016C   7D00         MOV     R5,#0x0
+   \   00016E   7408         MOV     A,#0x8
+   \   000170   12....       LCALL   ?XSTACK_DISP0_8
+   \   000173   AA82         MOV     R2,DPL
+   \   000175   AB83         MOV     R3,DPH
+   \   000177   12....       LCALL   ??osal_memcpy?relay
+   \   00017A   7403         MOV     A,#0x3
+   \   00017C   12....       LCALL   ?DEALLOC_XSTACK8
+    402                    osal_memcpy(&humi, &payloadData[4], 4);
+   \   00017F                ; Setup parameters for call to function osal_memcpy
+   \   00017F   740D         MOV     A,#0xd
+   \   000181   12....       LCALL   ?XSTACK_DISP0_8
+   \   000184   A982         MOV     R1,DPL
+   \   000186   AA83         MOV     R2,DPH
+   \   000188   89..         MOV     ?V0 + 0,R1
+   \   00018A   8A..         MOV     ?V0 + 1,R2
+   \   00018C   78..         MOV     R0,#?V0 + 0
+   \   00018E   12....       LCALL   ?PUSH_XSTACK_I_THREE
+   \   000191   7C04         MOV     R4,#0x4
+   \   000193   7D00         MOV     R5,#0x0
+   \   000195   EC           MOV     A,R4
+   \   000196   12....       LCALL   ?XSTACK_DISP0_8
+   \   000199   AA82         MOV     R2,DPL
+   \   00019B   AB83         MOV     R3,DPH
+   \   00019D   12....       LCALL   ??osal_memcpy?relay
+   \   0001A0   7403         MOV     A,#0x3
+   \   0001A2   12....       LCALL   ?DEALLOC_XSTACK8
+    403                    sprintf(printBuf, "Sensor: Local SHT30, Temp: %dC, Humi: %d%%\r\n\r\n", (int)temp, (int)humi); 
+   \   0001A5                ; Setup parameters for call to function sprintf
+   \   0001A5   7401         MOV     A,#0x1
+   \   0001A7   12....       LCALL   ?XSTACK_DISP0_8
+   \   0001AA   12....       LCALL   ?XLOAD_R2345
+   \   0001AD   12....       LCALL   ?R2345_FLT_TO_L
+   \   0001B0   78..         MOV     R0,#?V0 + 0
+   \   0001B2   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0001B5   7407         MOV     A,#0x7
+   \   0001B7   12....       LCALL   ?XSTACK_DISP0_8
+   \   0001BA   12....       LCALL   ?XLOAD_R2345
+   \   0001BD   12....       LCALL   ?R2345_FLT_TO_L
+   \   0001C0   78..         MOV     R0,#?V0 + 0
+   \   0001C2   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0001C5   7C..         MOV     R4,#`?<Constant "Sensor: Local SHT30, ...">` & 0xff
+   \   0001C7   7D..         MOV     R5,#(`?<Constant "Sensor: Local SHT30, ...">` >> 8) & 0xff
+   \   0001C9   8053         SJMP    ??SerialApp_ProcessEvent_13
+    404                  }
+    405                  else if ((deviceType == DEVICE_TYPE_MQ2 || deviceType == DEVICE_TYPE_MQ5) && payloadLen == 2) // MQx
+   \                     ??SerialApp_ProcessEvent_11:
+   \   0001CB   7420         MOV     A,#0x20
+   \   0001CD   68           XRL     A,R0
+   \   0001CE   6005         JZ      ??SerialApp_ProcessEvent_14
+   \   0001D0   7421         MOV     A,#0x21
+   \   0001D2   68           XRL     A,R0
+   \   0001D3   702F         JNZ     ??SerialApp_ProcessEvent_12
+   \                     ??SerialApp_ProcessEvent_14:
+   \   0001D5   85..82       MOV     DPL,?XSP + 0
+   \   0001D8   85..83       MOV     DPH,?XSP + 1
+   \   0001DB   E0           MOVX    A,@DPTR
+   \   0001DC   6402         XRL     A,#0x2
+   \   0001DE   7024         JNZ     ??SerialApp_ProcessEvent_12
+    406                  {
+    407                    uint16 adcValue = (uint16)payloadData[0] | ((uint16)payloadData[1] << 8);
+    408                    sprintf(printBuf, "Sensor: Local MQx (0x%02X), ADC: %u\r\n\r\n", deviceType, adcValue); 
+   \   0001E0                ; Setup parameters for call to function sprintf
+   \   0001E0   7409         MOV     A,#0x9
+   \   0001E2   12....       LCALL   ?XSTACK_DISP0_8
+   \   0001E5   E0           MOVX    A,@DPTR
+   \   0001E6   FA           MOV     R2,A
+   \   0001E7   740A         MOV     A,#0xa
+   \   0001E9   12....       LCALL   ?XSTACK_DISP0_8
+   \   0001EC   E0           MOVX    A,@DPTR
+   \   0001ED   F9           MOV     R1,A
+   \   0001EE   EA           MOV     A,R2
+   \   0001EF   F5..         MOV     ?V0 + 2,A
+   \   0001F1   E9           MOV     A,R1
+   \   0001F2   F5..         MOV     ?V0 + 3,A
+   \   0001F4   78..         MOV     R0,#?V0 + 2
+   \   0001F6   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0001F9   78..         MOV     R0,#?V0 + 0
+   \   0001FB   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0001FE   7C..         MOV     R4,#`?<Constant "Sensor: Local MQx (0x...">` & 0xff
+   \   000200   7D..         MOV     R5,#(`?<Constant "Sensor: Local MQx (0x...">` >> 8) & 0xff
+   \   000202   801A         SJMP    ??SerialApp_ProcessEvent_13
+    409                  }
+    410                  else
+    411                  {
+    412                    sprintf(printBuf, "Sensor: Local Unknown (0x%02X), Len: %d\r\n\r\n", deviceType, payloadLen); 
+   \                     ??SerialApp_ProcessEvent_12:
+   \   000204                ; Setup parameters for call to function sprintf
+   \   000204   85..82       MOV     DPL,?XSP + 0
+   \   000207   85..83       MOV     DPH,?XSP + 1
+   \   00020A   E0           MOVX    A,@DPTR
+   \   00020B   F5..         MOV     ?V0 + 2,A
+   \   00020D   75..00       MOV     ?V0 + 3,#0x0
+   \   000210   78..         MOV     R0,#?V0 + 2
+   \   000212   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   000215   78..         MOV     R0,#?V0 + 0
+   \   000217   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   00021A   7C..         MOV     R4,#`?<Constant "Sensor: Local Unknown...">` & 0xff
+   \   00021C   7D..         MOV     R5,#(`?<Constant "Sensor: Local Unknown...">` >> 8) & 0xff
+   \                     ??SerialApp_ProcessEvent_13:
+   \   00021E   743F         MOV     A,#0x3f
+   \   000220   12....       LCALL   ?XSTACK_DISP0_8
+   \   000223   AA82         MOV     R2,DPL
+   \   000225   AB83         MOV     R3,DPH
+   \   000227   12....       LCALL   ??sprintf?relay
+   \   00022A   7404         MOV     A,#0x4
+   \   00022C   12....       LCALL   ?DEALLOC_XSTACK8
+    413                  }
+    414                  HalUARTWrite(SERIAL_APP_PORT, (uint8*)printBuf, strlen(printBuf));
+   \   00022F                ; Setup parameters for call to function HalUARTWrite
+   \   00022F                ; Setup parameters for call to function strlen
+   \   00022F   743B         MOV     A,#0x3b
+   \   000231   12....       LCALL   ?XSTACK_DISP0_8
+   \   000234   AA82         MOV     R2,DPL
+   \   000236   AB83         MOV     R3,DPH
+   \   000238   12....       LCALL   ??strlen?relay
+   \   00023B   EA           MOV     A,R2
+   \   00023C   FC           MOV     R4,A
+   \   00023D   EB           MOV     A,R3
+   \   00023E   FD           MOV     R5,A
+   \   00023F   743B         MOV     A,#0x3b
+   \   000241   12....       LCALL   ?XSTACK_DISP0_8
+   \   000244   AA82         MOV     R2,DPL
+   \   000246   AB83         MOV     R3,DPH
+   \   000248   7900         MOV     R1,#0x0
+   \   00024A   12....       LCALL   ??HalUARTWrite?relay
+    415                }
+    416          
+    417                // 4. (V3.1) 打包成 TLV 帧并发送数据包到协调器
+    418                SerialApp_SendTLVData(payloadData, payloadLen);
+   \   00024D                ; Setup parameters for call to function Sensor_GetDeviceType
+   \   00024D   12....       LCALL   ??Sensor_GetDeviceType?relay
+   \   000250   E9           MOV     A,R1
+   \   000251   F5..         MOV     ?V0 + 2,A
+   \   000253   85..82       MOV     DPL,?XSP + 0
+   \   000256   85..83       MOV     DPH,?XSP + 1
+   \   000259   E0           MOVX    A,@DPTR
+   \   00025A   2402         ADD     A,#0x2
+   \   00025C   F8           MOV     R0,A
+   \   00025D   8882         MOV     DPL,R0
+   \   00025F   8582..       MOV     ?V0 + 4,DPL
+   \   000262   75..00       MOV     ?V0 + 5,#0x0
+   \   000265                ; Setup parameters for call to function osal_mem_alloc
+   \   000265   FA           MOV     R2,A
+   \   000266   AB..         MOV     R3,?V0 + 5
+   \   000268   12....       LCALL   ??osal_mem_alloc?relay
+   \   00026B   8A..         MOV     ?V0 + 6,R2
+   \   00026D   8B..         MOV     ?V0 + 7,R3
+   \   00026F   EA           MOV     A,R2
+   \   000270   45..         ORL     A,?V0 + 7
+   \   000272   7003         JNZ     $+5
+   \   000274   02....       LJMP    ??SerialApp_ProcessEvent_10 & 0xFFFF
+   \   000277   8A82         MOV     DPL,R2
+   \   000279   8B83         MOV     DPH,R3
+   \   00027B   E5..         MOV     A,?V0 + 2
+   \   00027D   F0           MOVX    @DPTR,A
+   \   00027E   85..82       MOV     DPL,?XSP + 0
+   \   000281   85..83       MOV     DPH,?XSP + 1
+   \   000284   E0           MOVX    A,@DPTR
+   \   000285   8A82         MOV     DPL,R2
+   \   000287   8B83         MOV     DPH,R3
+   \   000289   A3           INC     DPTR
+   \   00028A   F0           MOVX    @DPTR,A
+   \   00028B                ; Setup parameters for call to function osal_memcpy
+   \   00028B   7409         MOV     A,#0x9
+   \   00028D   12....       LCALL   ?XSTACK_DISP0_8
+   \   000290   A982         MOV     R1,DPL
+   \   000292   AA83         MOV     R2,DPH
+   \   000294   89..         MOV     ?V0 + 0,R1
+   \   000296   8A..         MOV     ?V0 + 1,R2
+   \   000298   75..00       MOV     ?V0 + 2,#0x0
+   \   00029B   78..         MOV     R0,#?V0 + 0
+   \   00029D   12....       LCALL   ?PUSH_XSTACK_I_THREE
+   \   0002A0   7403         MOV     A,#0x3
+   \   0002A2   12....       LCALL   ?XSTACK_DISP0_8
+   \   0002A5   E0           MOVX    A,@DPTR
+   \   0002A6   FC           MOV     R4,A
+   \   0002A7   7D00         MOV     R5,#0x0
+   \   0002A9   E5..         MOV     A,?V0 + 6
+   \   0002AB   2402         ADD     A,#0x2
+   \   0002AD   FA           MOV     R2,A
+   \   0002AE   EB           MOV     A,R3
+   \   0002AF   3400         ADDC    A,#0x0
+   \   0002B1   FB           MOV     R3,A
+   \   0002B2   12....       LCALL   ??osal_memcpy?relay
+   \   0002B5   7403         MOV     A,#0x3
+   \   0002B7   12....       LCALL   ?DEALLOC_XSTACK8
+   \   0002BA                ; Setup parameters for call to function AF_DataRequest
+   \   0002BA   75..1E       MOV     ?V0 + 0,#0x1e
+   \   0002BD   78..         MOV     R0,#?V0 + 0
+   \   0002BF   12....       LCALL   ?PUSH_XSTACK_I_ONE
+   \   0002C2   75....       MOV     ?V0 + 0,#SerialApp_TransID & 0xff
+   \   0002C5   75....       MOV     ?V0 + 1,#(SerialApp_TransID >> 8) & 0xff
+   \   0002C8   78..         MOV     R0,#?V0 + 0
+   \   0002CA   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0002CD   78..         MOV     R0,#?V0 + 6
+   \   0002CF   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0002D2   78..         MOV     R0,#?V0 + 4
+   \   0002D4   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0002D7   75..01       MOV     ?V0 + 0,#0x1
+   \   0002DA   75..00       MOV     ?V0 + 1,#0x0
+   \   0002DD   78..         MOV     R0,#?V0 + 0
+   \   0002DF   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0002E2   7920         MOV     R1,#0x20
+   \   0002E4   7C..         MOV     R4,#SerialApp_epDesc & 0xff
+   \   0002E6   7D..         MOV     R5,#(SerialApp_epDesc >> 8) & 0xff
+   \   0002E8   7A..         MOV     R2,#SerialApp_CoordAddr & 0xff
+   \   0002EA   7B..         MOV     R3,#(SerialApp_CoordAddr >> 8) & 0xff
+   \   0002EC   12....       LCALL   ??AF_DataRequest?relay
+   \   0002EF   7409         MOV     A,#0x9
+   \   0002F1   12....       LCALL   ?DEALLOC_XSTACK8
+   \   0002F4                ; Setup parameters for call to function osal_mem_free
+   \   0002F4   AA..         MOV     R2,?V0 + 6
+   \   0002F6   AB..         MOV     R3,?V0 + 7
+   \   0002F8   12....       LCALL   ??osal_mem_free?relay
+    419              }
+    420              
+    421              // 5. (V4.2 修正) 重启 5 秒定时器
+    422              osal_start_timerEx(SerialApp_TaskID, SENSOR_READ_EVT, SENSOR_READ_PERIOD);
+   \                     ??SerialApp_ProcessEvent_10:
+   \   0002FB                ; Setup parameters for call to function osal_start_timerEx
+   \   0002FB   7C88         MOV     R4,#-0x78
+   \   0002FD   7D13         MOV     R5,#0x13
+   \   0002FF   7A04         MOV     R2,#0x4
+   \   000301   7B00         MOV     R3,#0x0
+   \   000303   90....       MOV     DPTR,#SerialApp_TaskID
+   \   000306   E0           MOVX    A,@DPTR
+   \   000307   F9           MOV     R1,A
+   \   000308   12....       LCALL   ??osal_start_timerEx?relay
+    423          
+    424          #endif // !defined(ZDO_COORDINATOR)
+    425              
+    426              return ( events ^ SHT30_DATA_READY_EVT );
+   \   00030B   EE           MOV     A,R6
+   \   00030C   6410         XRL     A,#0x10
+   \   00030E   02....       LJMP    ??SerialApp_ProcessEvent_2 & 0xFFFF
+    427            }
+    428          
+    429            // --- (V4.3) 协调器心跳事件 (链路 B) ---
+    430            if ( events & HEARTBEAT_EVT )
+   \                     ??SerialApp_ProcessEvent_9:
+   \   000311   EE           MOV     A,R6
+   \   000312   5408         ANL     A,#0x8
+   \   000314   6006         JZ      ??SerialApp_ProcessEvent_15
+    431            {
+    432          #if defined(ZDO_COORDINATOR)
+    433              // 1. 发送 V3.1 规范的心跳包到 STM32 (数据口 UART 0)
+    434              SendHeartbeat();
+    435              
+    436              // (V4.7) 移除所有调试打印
+    437              // HalUARTWrite(SERIAL_APP_PORT, (uint8*)"[Heartbeat] Sent to STM32 (UART1)\r\n", 35);
+    438              
+    439              // 2. 重新启动 5 秒定时器
+    440              osal_start_timerEx(SerialApp_TaskID, HEARTBEAT_EVT, 5000);
+    441          #endif // ZDO_COORDINATOR
+    442              
+    443              return ( events ^ HEARTBEAT_EVT );
+   \   000316   EE           MOV     A,R6
+   \   000317   6408         XRL     A,#0x8
+   \   000319   FA           MOV     R2,A
+   \   00031A   8004         SJMP    ??SerialApp_ProcessEvent_4
+    444            }
+    445          
+    446          
+    447            return ( 0 );  // 丢弃未知事件
+   \                     ??SerialApp_ProcessEvent_15:
+   \   00031C   7A00         MOV     R2,#0x0
+   \   00031E   7B00         MOV     R3,#0x0
+   \                     ??SerialApp_ProcessEvent_4:
+   \   000320   748B         MOV     A,#-0x75
+   \   000322   12....       LCALL   ?DEALLOC_XSTACK8
+   \   000325   7F08         MOV     R7,#0x8
+   \   000327   02....       LJMP    ?BANKED_LEAVE_XDATA
+    448          }
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+   \                     ?Subroutine0:
+   \   000000   AA82         MOV     R2,DPL
+   \   000002   AB83         MOV     R3,DPH
+   \   000004   12....       LCALL   ??strlen?relay
+   \   000007   EA           MOV     A,R2
+   \   000008   FC           MOV     R4,A
+   \   000009   EB           MOV     A,R3
+   \   00000A   FD           MOV     R5,A
+   \   00000B   7413         MOV     A,#0x13
+   \   00000D   22           RET
+
+   \                                 In  segment XDATA_ID, align 1, keep-with-next
+   \                     `?<Initializer for SerialApp_epDesc>`:
+   \   000000   0B           DB 11
+   \   000001   ....         DW SerialApp_TaskID
+   \   000003   ....         DW SerialApp_SimpleDesc
+   \   000005   00           DB 0
+
+   \                                 In  segment XDATA_ID, align 1, keep-with-next
+   \                     `?<Initializer for SerialApp_CoordAddr>`:
+   \   000000   0000         DW 0
+   \   000002   00000000     DB 0, 0, 0, 0, 0, 0
+   \            0000    
+   \   000008   02           DB 2
+   \   000009   0B           DB 11
+   \   00000A   0000         DB 0, 0
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??SerialApp_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    SerialApp_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??SerialApp_ProcessEvent?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    SerialApp_ProcessEvent
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "EndDevice Ready (V4.9...">`:
+   \   000000   456E6444     DB "EndDevice Ready (V4.9 UART@115200)\015\012"
+   \            65766963
+   \            65205265
+   \            61647920
+   \            2856342E
+   \            39205541
+   \            52544031
+   \            31353230
+   \            30290D0A
+   \            00      
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "Network: Joined/Forme...">`:
+   \   000000   4E657477     DB "Network: Joined/Formed (State: 0x%02X)\015\012"
+   \            6F726B3A
+   \            204A6F69
+   \            6E65642F
+   \            466F726D
+   \            65642028
+   \            53746174
+   \            653A2030
+   \            78253032
+   \            58290D0A
+   \            00      
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "Network: State change...">`:
+   \   000000   4E657477     DB "Network: State changed (State: 0x%02X)\015\012"
+   \            6F726B3A
+   \            20537461
+   \            74652063
+   \            68616E67
+   \            65642028
+   \            53746174
+   \            653A2030
+   \            78253032
+   \            58290D0A
+   \            00      
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "Status: NwkState = 0x...">`:
+   \   000000   53746174     DB "Status: NwkState = 0x%02X\015\012"
+   \            75733A20
+   \            4E776B53
+   \            74617465
+   \            203D2030
+   \            78253032
+   \            580D0A00
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "Sensor: Local SHT30, ...">`:
+   \   000000   53656E73     DB "Sensor: Local SHT30, Temp: %dC, Humi: %d%%\015\012\015\012"
+   \            6F723A20
+   \            4C6F6361
+   \            6C205348
+   \            5433302C
+   \            2054656D
+   \            703A2025
+   \            64432C20
+   \            48756D69
+   \            3A202564
+   \            25250D0A
+   \            0D0A00  
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "Sensor: Local MQx (0x...">`:
+   \   000000   53656E73     DB "Sensor: Local MQx (0x%02X), ADC: %u\015\012\015\012"
+   \            6F723A20
+   \            4C6F6361
+   \            6C204D51
+   \            78202830
+   \            78253032
+   \            58292C20
+   \            4144433A
+   \            2025750D
+   \            0A0D0A00
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "Sensor: Local Unknown...">`:
+   \   000000   53656E73     DB "Sensor: Local Unknown (0x%02X), Len: %d\015\012\015\012"
+   \            6F723A20
+   \            4C6F6361
+   \            6C20556E
+   \            6B6E6F77
+   \            6E202830
+   \            78253032
+   \            58292C20
+   \            4C656E3A
+   \            2025640D
+   \            0A0D0A00
+    449          
+    450          /*********************************************************************
+    451           * @fn      SerialApp_SendTLVData
+    452           *
+    453           * @brief   (节点) V3.1 辅助函数: 打包 TLV 并发送数据
+    454           *
+    455           * @param   payloadData - 指向原始传感器数据 (例如 8 字节 SHT30)
+    456           * @param   payloadLen  - 原始传感器数据的长度 (例如 8)
+    457           *
+    458           * @return  无
+    459           */
+    460          #if !defined(ZDO_COORDINATOR)
+    461          static void SerialApp_SendTLVData(uint8 *payloadData, uint8 payloadLen)
+    462          {
+    463            uint8 deviceType;
+    464            uint8 *tlvBuffer; // 指向 TLV 帧的指针
+    465            uint8 tlvLen;
+    466            
+    467            deviceType = (uint8)Sensor_GetDeviceType();
+    468            tlvLen = payloadLen + 2;
+    469            
+    470            tlvBuffer = osal_mem_alloc(tlvLen);
+    471            if (tlvBuffer == NULL)
+    472            {
+    473              return; // 内存分配失败
+    474            }
+    475            
+    476            tlvBuffer[0] = deviceType; // 帧T: 设备类型
+    477            tlvBuffer[1] = payloadLen; // 帧L: 负载长度
+    478            osal_memcpy(&tlvBuffer[2], payloadData, payloadLen);
+    479            
+    480            AF_DataRequest(
+    481              &SerialApp_CoordAddr,       // 目标地址 (协调器)
+    482              &SerialApp_epDesc,          // 源端点描述符
+    483              SENSOR_DATA_CLUSTER,        // (V3.1) 目标集群 ID
+    484              tlvLen,                     // 数据长度 (TLV 总长度)
+    485              tlvBuffer,                  // 数据缓冲区 (TLV 帧)
+    486              &SerialApp_TransID,         // 事务 ID (自增)
+    487              AF_DISCV_ROUTE,             // 选项: 自动发现路由
+    488              AF_DEFAULT_RADIUS           // 默认跳数
+    489            );
+    490            
+    491            osal_mem_free(tlvBuffer);
+    492          }
+    493          #endif // !defined(ZDO_COORDINATOR)
+    494          
+    495          
+    496          /*********************************************************************
+    497           * @fn      SerialApp_ProcessMSGCmd
+    498           *
+    499           * @brief   (协调器) V4.7 Zigbee 消息处理器 (单口转发模式)。
+    500           *
+    501           * @param   pkt - 指向收到的 Zigbee 消息包
+    502           *
+    503           * @return  无
+    504           */
+    505          #if defined(ZDO_COORDINATOR)
+    506          static void SerialApp_ProcessMSGCmd( afIncomingMSGPacket_t *pkt )
+    507          {
+    508            uint16 srcAddr = pkt->srcAddr.addr.shortAddr;
+    509            uint8 *payload = pkt->cmd.Data;
+    510            uint8 payloadLen = pkt->cmd.DataLength;
+    511          
+    512            // (V4.7) 2. 将原始二进制数据转发到 数据端口 (UART 0)
+    513            if ( (pkt->clusterId == SENSOR_DATA_CLUSTER) || 
+    514                 (pkt->clusterId == SERIALAPP_OTA_CLUSTER) ) 
+    515            {
+    516                SendUplinkFrame(srcAddr, payload, payloadLen); // 发送到 UART 0 (V3.1 规范)
+    517            }
+    518          }
+    519          #endif // ZDO_COORDINATOR
+    520          
+    521          
+    522          // =================================================================
+    523          // --- (V4.7) 协调器 链路 B (V3.1 规范) 实现函数 (全部走 UART 0) ---
+    524          // =================================================================
+    525          #if defined(ZDO_COORDINATOR)
+    526          
+    527          /**
+    528           * @brief (V4.3) V3.1 规范: CRC-16/MODBUS 计算
+    529           * [cite: STM32-Zigbee混合通信规范V3.1(OTA).md, section 3.6]
+    530           */
+    531          static uint16 crc16_modbus(const uint8 *data, uint16 len) 
+    532          {
+    533              uint16 crc = 0xFFFF;
+    534              for (uint16 i = 0; i < len; i++) {
+    535                  uint8 index = (uint8)(crc ^ data[i]);
+    536                  crc = (crc >> 8) ^ crc16_table[index];
+    537              }
+    538              return crc;
+    539          }
+    540          
+    541          /**
+    542           * @brief (V4.3) 向 STM32 发送上行帧 (封装 链路 B)
+    543           * [cite: STM32-Zigbee混合通信规范V3.1(OTA).md, section 4.2.1]
+    544           */
+    545          static void SendUplinkFrame(uint16 srcAddr, uint8 *payload, uint8 payloadLen)
+    546          {
+    547              // 帧缓冲区: SOF(1) + SRC(2) + LEN(1) + Payload(N) + CRC(2)
+    548              uint8 frame[256];
+    549              uint16 crc;
+    550              uint8 frameLen;
+    551              
+    552              // 1. 检查长度是否溢出 (Payload 最大 256-6=250 字节)
+    553              if (payloadLen > (256 - 6))
+    554              {
+    555                return; 
+    556              }
+    557          
+    558              // 2. 构造帧头
+    559              frame[0] = 0xAA; // SOF
+    560              frame[1] = (srcAddr >> 8) & 0xFF; // SRC_H
+    561              frame[2] = srcAddr & 0xFF; // SRC_L
+    562              frame[3] = payloadLen; // LEN
+    563              
+    564              // 3. 拷贝 Payload (完整的 链路 A TLV 结构)
+    565              if (payloadLen > 0)
+    566              {
+    567                osal_memcpy(&frame[4], payload, payloadLen);
+    568              }
+    569              
+    570              // 4. 计算 CRC (从 SRC_H 到 Payload 末尾, 共 3+N 字节)
+    571              // [cite: STM32-Zigbee混合通信规范V3.1(OTA).md, section 3.2]
+    572              crc = crc16_modbus(&frame[1], 3 + payloadLen);
+    573              
+    574              // 5. 填充 CRC
+    575              frameLen = 4 + payloadLen;
+    576              frame[frameLen++] = crc & 0xFF; // CRC_L
+    577              frame[frameLen++] = (crc >> 8) & 0xFF; // CRC_H
+    578              
+    579              // 6. (V4.7) 关键: 发送到桥接数据端口 UART 0
+    580              HalUARTWrite(SERIAL_APP_PORT, frame, frameLen);
+    581          }
+    582          
+    583          /**
+    584           * @brief (V4.3) 向 STM32 发送心跳帧 (封装 链路 B)
+    585           * [cite: STM32-Zigbee混合通信规范V3.1(OTA).md, section 4.2.3]
+    586           */
+    587          static void SendHeartbeat(void)
+    588          {
+    589              uint8 frame[6];
+    590              uint16 crc;
+    591              
+    592              frame[0] = 0xAA; // SOF
+    593              frame[1] = 0x00; // SRC_H = 0x00
+    594              frame[2] = 0x00; // SRC_L = 0x00 (协调器地址)
+    595              frame[3] = 0x00; // LEN = 0 (无 Payload)
+    596              
+    597              // 计算 CRC (计算 3 字节: SRC_H, SRC_L, LEN)
+    598              // [cite: STM32-Zigbee混合通信规范V3.1(OTA).md, section 3.4]
+    599              crc = crc16_modbus(&frame[1], 3);
+    600              frame[4] = crc & 0xFF;
+    601              frame[5] = (crc >> 8) & 0xFF;
+    602              
+    603              // (V4.7) 关键: 发送到桥接数据端口 UART 0
+    604              HalUARTWrite(SERIAL_APP_PORT, frame, 6);
+    605          }
+    606          
+    607          /**
+    608           * @brief (V4.7) UART 接收回调函数 (占位符, 专用于 UART 0)
+    609           * [cite: STM32-Zigbee混合通信规范V3.1(OTA).md, section 4.2.2]
+    610           */
+    611          static void SerialApp_UART_CB_BRIDGE(uint8 port, uint8 event)
+    612          {
+    613            (void)port;
+    614            (void)event;
+    615            
+    616            // (V4.7) 占位符: 
+    617            // 此处应实现 V3.1 规范 5.2 节中的 UART 接收状态机。
+    618            // 状态机应逐字节读取数据: HalUARTRead(SERIAL_APP_PORT, ...)
+    619            // 并在接收到完整且 CRC 正确的帧时，调用 ParseDownlinkFrame()
+    620            
+    621            // 示例: (您需要实现一个真正的状态机来代替这个)
+    622            /*
+    623            uint8 buf[128];
+    624            uint16 len = HalUARTRead(SERIAL_APP_PORT, buf, 128);
+    625            if (len > 0)
+    626            {
+    627               // (占位符) 假设 buf 是一个完整的、CRC 正确的帧
+    628               // ParseDownlinkFrame(buf, len);
+    629            }
+    630            */
+    631          }
+    632          
+    633          /**
+    634           * @brief (V4.3) 解析来自 STM32 的下行帧 (占位符)
+    635           * [cite: STM32-Zigbee混合通信规范V3.1(OTA).md, section 4.2.2]
+    636           */
+    637          static void ParseDownlinkFrame(uint8 *frameData, uint8 frameLen)
+    638          {
+    639            (void)frameData;
+    640            (void)frameLen;
+    641            
+    642            // (V4.3) 占位符:
+    643            // 此函数应由 SerialApp_UART_CB_BRIDGE 在校验 CRC 成功后调用
+    644            
+    645            /*
+    646            uint16 dstAddr;
+    647            uint8 payloadLen;
+    648            uint8 *payload;
+    649            afAddrType_t dstAddrStruct;
+    650            uint16 clusterId;
+    651            
+    652            // 1. 提取目标地址 (DST_H, DST_L)
+    653            dstAddr = ((uint16)frameData[1] << 8) | frameData[2];
+    654            
+    655            // 2. 提取 Payload (链路 A TLV)
+    656            payloadLen = frameData[3];
+    657            payload = &frameData[4];
+    658            
+    659            // 3. 构造 AF 地址结构
+    660            dstAddrStruct.addrMode = afAddr16Bit;
+    661            dstAddrStruct.addr.shortAddr = dstAddr;
+    662            dstAddrStruct.endPoint = SERIALAPP_ENDPOINT;
+    663            
+    664            // 4. 选择 ClusterID (V3.1 规范: 0x0002 或 0x0003)
+    665            if (payload[0] >= 0xE0 && payload[0] <= 0xE3) {
+    666                clusterId = SERIALAPP_OTA_CLUSTER; // 0x0003
+    667            } else {
+    668                clusterId = CONTROL_CMD_CLUSTER; // 0x0002
+    669            }
+    670            
+    671            // 5. 发送到 Zigbee 节点
+    672            AF_DataRequest(&dstAddrStruct,
+    673                &SerialApp_epDesc,
+    674                clusterId,
+    675                payloadLen, payload, 
+    676                &SerialApp_TransID, // (V4.3) 注意: 下行也需要 TransID
+    677                AF_DISCV_ROUTE,
+    678                AF_DEFAULT_RADIUS);
+    679            */
+    680          }
+    681          
+    682          #endif // ZDO_COORDINATOR
+    683          
+    684          
+    685          /*********************************************************************
+    686          *********************************************************************/
+    687          
+
+   Maximum stack usage in bytes:
+
+     Function                     ISTACK PSTACK XSTACK
+     --------                     ------ ------ ------
+     SerialApp_Init                   0      0     38
+       -> afRegister                  0      0     76
+       -> HalUARTOpen                 0      0     76
+       -> HalUARTWrite                0      0     76
+       -> Sensor_Init                 0      0     76
+     SerialApp_ProcessEvent           1      0    164
+       -> sprintf                     0      0    314
+       -> strlen                      0      0    310
+       -> HalUARTWrite                0      0    310
+       -> Sensor_StartMeasurement     0      0    310
+       -> sprintf                     0      0    314
+       -> strlen                      0      0    310
+       -> HalUARTWrite                0      0    310
+       -> HalLedSet                   0      0    310
+       -> osal_msg_deallocate         0      0    310
+       -> osal_msg_receive            0      0    310
+       -> sprintf                     0      0    314
+       -> strlen                      0      0    310
+       -> HalUARTWrite                0      0    310
+       -> HalLedSet                   0      0    310
+       -> Sensor_StartPeriodic        0      0    310
+       -> Sensor_ReadData             0      0    310
+       -> Sensor_GetDeviceType        0      0    310
+       -> osal_memcpy                 0      0    316
+       -> osal_memcpy                 0      0    316
+       -> sprintf                     0      0    318
+       -> sprintf                     0      0    318
+       -> sprintf                     0      0    318
+       -> strlen                      0      0    310
+       -> HalUARTWrite                0      0    310
+       -> Sensor_GetDeviceType        0      0    310
+       -> osal_mem_alloc              0      0    310
+       -> osal_memcpy                 0      0    316
+       -> AF_DataRequest              0      0    328
+       -> osal_mem_free               0      0    310
+       -> osal_start_timerEx          0      0    310
+
+
+   Segment part sizes:
+
+     Function/Label                         Bytes
+     --------------                         -----
+     SerialApp_ClusterList                     6
+     SerialApp_SimpleDesc                     12
+     SerialApp_epDesc                          6
+     SampleApp_NwkState                        1
+     SerialApp_TaskID                          1
+     SerialApp_CoordAddr                      12
+     SerialApp_TransID                         1
+     SerialApp_Init                          146
+     SerialApp_ProcessEvent                  810
+     ?Subroutine0                             14
+     ?<Initializer for SerialApp_epDesc>       6
+     ?<Initializer for SerialApp_CoordAddr>   12
+     ??SerialApp_Init?relay                    6
+     ??SerialApp_ProcessEvent?relay            6
+     ?<Constant "EndDevice Ready (V4.9...">   37
+     ?<Constant "Network: Joined/Forme...">   41
+     ?<Constant "Network: State change...">   41
+     ?<Constant "Status: NwkState = 0x...">   28
+     ?<Constant "Sensor: Local SHT30, ...">   47
+     ?<Constant "Sensor: Local MQx (0x...">   40
+     ?<Constant "Sensor: Local Unknown...">   44
+
+ 
+ 970 bytes in segment BANKED_CODE
+  12 bytes in segment BANK_RELAYS
+  18 bytes in segment XDATA_I
+  18 bytes in segment XDATA_ID
+ 296 bytes in segment XDATA_ROM_C
+   3 bytes in segment XDATA_Z
+ 
+ 1 000 bytes of CODE  memory
+   296 bytes of CONST memory
+    21 bytes of XDATA memory
+
+Errors: none
+Warnings: none

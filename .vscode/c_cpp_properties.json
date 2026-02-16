@@ -1,0 +1,48 @@
+{
+    "configurations": [
+        {
+            "name": "IAR CC2530 (v8.10.3)",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "C:/Program Files (x86)/IAR Systems/Embedded Workbench 8.0 Evaluation/8051/inc",
+                "C:/Program Files (x86)/IAR Systems/Embedded Workbench 8.0 Evaluation/8051/inc/clib"
+            ],
+            "defines": [
+                "CC2530",
+                "__CC2530__",
+                "__ICC8051__",
+                "__interrupt=",
+                "__sfr=",
+                "__saddr=",
+                "__bit=",
+                "__xdata=",
+                "__pdata=",
+                "__idata=",
+                "__data=",
+                "__near=",
+                "__far=",
+                "__code=",
+                "__tiny=",
+                "__banked=",
+                "__no_init=",
+                "__root=",
+                "__intrinsic=",
+                "__task=",
+                "_Pragma(x)=",
+                "__cc_version1_warnings=",
+                
+                "__at(x)=",
+                "__at=",
+                
+                "bdata=",
+                "sbit=",
+                "__sbit=",
+                "__data_overlay="
+            ],
+            "compilerPath": "C:/Program Files (x86)/IAR Systems/Embedded Workbench 8.0 Evaluation/8051/bin/icc8051.exe",
+            "cStandard": "c99",
+            "intelliSenseMode": "windows-clang-x64"
+        }
+    ],
+    "version": 4
+}
